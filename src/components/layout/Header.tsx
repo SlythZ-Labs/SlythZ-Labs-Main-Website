@@ -49,7 +49,7 @@ const Header = () => {
               alt="SlythZ Logo"
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
             />
-            <span className="font-display text-xl font-bold tracking-wider hidden sm:block">
+            <span className="font-display text-xl font-bold tracking-wider">
               SLYTHZ
             </span>
           </Link>
