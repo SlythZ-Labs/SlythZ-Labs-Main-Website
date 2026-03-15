@@ -34,11 +34,10 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMobileMenuOpen
           ? "bg-background/95 backdrop-blur-xl border-b border-border"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <div className="container mx-auto px-6">
         <nav className="flex items-center justify-between h-20">
@@ -50,7 +49,7 @@ const Header = () => {
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
             />
             <span className="font-display text-xl font-bold tracking-wider">
-              SLYTHZ
+              SLYTHZ Labs
             </span>
           </Link>
 
@@ -60,11 +59,10 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`animated-underline font-medium transition-colors duration-200 ${
-                  location.pathname === link.path
+                className={`animated-underline font-medium transition-colors duration-200 ${location.pathname === link.path
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
-                }`}
+                  }`}
               >
                 {link.name}
               </Link>
@@ -109,11 +107,10 @@ const Header = () => {
                   >
                     <Link
                       to={link.path}
-                      className={`py-2 font-medium transition-colors duration-200 block ${
-                        location.pathname === link.path
+                      className={`py-2 font-medium transition-colors duration-200 block ${location.pathname === link.path
                           ? "text-primary"
                           : "text-muted-foreground hover:text-foreground"
-                      }`}
+                        }`}
                     >
                       {link.name}
                     </Link>
