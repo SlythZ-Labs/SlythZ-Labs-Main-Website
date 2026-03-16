@@ -72,21 +72,21 @@ const Contact = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">Full Name *</label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required className="bg-card border-border" />
+                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="" required className="bg-card border-border" />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-2">Email Address *</label>
-                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@company.com" required className="bg-card border-border" />
+                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="" required className="bg-card border-border" />
                   </div>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="company" className="block text-sm font-medium mb-2">Company Name</label>
-                    <Input id="company" name="company" value={formData.company} onChange={handleChange} placeholder="Your Company" className="bg-card border-border" />
+                    <Input id="company" name="company" value={formData.company} onChange={handleChange} placeholder="" className="bg-card border-border" />
                   </div>
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium mb-2">Phone Number</label>
-                    <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+1 (555) 000-0000" className="bg-card border-border" />
+                    <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="" className="bg-card border-border" />
                   </div>
                 </div>
                 <div>
