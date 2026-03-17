@@ -21,7 +21,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
 
-const FORMSUBMIT_URL = "https://formsubmit.co/ajax/yeaminmahmudres@outlook.com";
+const FORMSUBMIT_URL = "https://formsubmit.co/yeaminmahmudres@outlook.com";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = [
@@ -110,6 +110,9 @@ const Apply = () => {
 
       const response = await fetch(FORMSUBMIT_URL, {
         method: "POST",
+        headers: {
+          "Accept": "application/json"
+        },
         body: data,
       });
 

@@ -154,7 +154,7 @@ const Footer = () => {
                 <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
                 <span className="text-muted-foreground">
                   Global Offices:<br />
-                  USA • UK • UAE • Singapore
+                  USA • UK • UAE • Singapore • Australia
                 </span>
               </li>
               <li className="flex items-center gap-3">

@@ -10,6 +10,8 @@ import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
 
 const offices = [
+  { city: "Dhaka", country: "Bangladesh", address: "98, Sukrabad, Dhanmondi Dhaka 1207", phone: "+880 1621-007192", email: "bd@slythz.com" },
+  { city: "Darwin", country: "Australia", address: "1 Raffles Place, Tower One", phone: "+61 412345678", email: "au@slythz.com" },
   { city: "New York", country: "USA", address: "350 Fifth Avenue, Suite 4800", phone: "+1 (212) 555-0123", email: "usa@slythz.com" },
   { city: "London", country: "UK", address: "100 Liverpool Street, EC2M 2AT", phone: "+44 20 7123 4567", email: "uk@slythz.com" },
   { city: "Dubai", country: "UAE", address: "DIFC, Gate Building, Level 15", phone: "+971 4 123 4567", email: "uae@slythz.com" },
