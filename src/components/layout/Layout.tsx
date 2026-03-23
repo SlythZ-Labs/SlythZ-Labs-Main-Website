@@ -4,6 +4,7 @@ import { useTheme } from "@/components/ui/ThemeProvider";
 import Header from "./Header";
 import Footer from "./Footer";
 import PageBackground from "@/components/ui/PageBackground";
+import ChatBot from "@/components/ui/ChatBot";
 
 interface LayoutProps {
   children: ReactNode;
@@ -138,6 +139,7 @@ const Layout = ({ children }: LayoutProps) => {
         <main className="flex-1">{children}</main>
         <Footer />
       </div>
+      <ChatBot />
     </div>
   );
 };
