@@ -35,7 +35,7 @@ const CTASection = () => {
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <AnimatedSection>
           <div className="max-w-4xl mx-auto text-center">
             <motion.h2

@@ -131,7 +131,7 @@ const Layout = ({ children }: LayoutProps) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       {!isTouchDevice && <CustomCursor />}
       <PageBackground />
       <div className="relative z-10 flex flex-col flex-1">

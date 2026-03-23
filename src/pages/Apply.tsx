@@ -240,7 +240,7 @@ const Apply = () => {
       {/* Application Form */}
       <section className="py-12 pb-20">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid lg:grid-cols-3 gap-8 sm:gap-12">
             {/* Form Column */}
             <motion.div
               className="lg:col-span-2"

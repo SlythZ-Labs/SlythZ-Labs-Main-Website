@@ -38,7 +38,7 @@ const Industries = () => {
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.span
               initial={{ opacity: 0, x: -20 }}
@@ -72,7 +72,7 @@ const Industries = () => {
 
       {/* Industries Grid */}
       <section className="py-20">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 gap-8">
             {industries.map((industry, index) => (
               <motion.div
@@ -114,7 +114,7 @@ const Industries = () => {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-6 border-t border-border">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-border">
                   {[
                     { val: industry.stats.projects, label: "Projects" },
                     { val: industry.stats.clients, label: "Clients" },

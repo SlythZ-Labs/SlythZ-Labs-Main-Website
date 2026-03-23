@@ -38,7 +38,7 @@ const Footer = () => {
     <footer className="bg-card border-t border-border">
       {/* Newsletter Section */}
       <div className="border-b border-border">
-        <div className="container mx-auto px-6 py-12">
+        <div className="container mx-auto px-4 sm:px-6 py-12">
           <motion.div
             className="flex flex-col md:flex-row items-center justify-between gap-6"
             initial={{ opacity: 0, y: 30 }}

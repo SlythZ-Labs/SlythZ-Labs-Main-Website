@@ -170,7 +170,7 @@
 @layer components {
   /* Hero Button Variant */
   .btn-hero {
-    @apply relative overflow-hidden bg-primary text-primary-foreground px-8 py-4 font-semibold text-lg rounded-lg transition-all duration-300;
+    @apply relative overflow-hidden bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-4 font-semibold text-base sm:text-lg rounded-lg transition-all duration-300;
     box-shadow: var(--shadow-primary);
   }
 
@@ -191,7 +191,7 @@
 
   /* Outline Hero Button */
   .btn-hero-outline {
-    @apply relative px-8 py-4 font-semibold text-lg rounded-lg border-2 border-primary text-primary transition-all duration-300;
+    @apply relative px-6 py-3 sm:px-8 sm:py-4 font-semibold text-base sm:text-lg rounded-lg border-2 border-primary text-primary transition-all duration-300;
   }
 
   .btn-hero-outline:hover {
@@ -242,20 +242,20 @@
 
   /* Stats Counter */
   .stat-card {
-    @apply text-center p-6;
+    @apply text-center p-3 sm:p-6;
   }
 
   .stat-number {
-    @apply text-5xl md:text-6xl font-display font-black text-foreground mb-2;
+    @apply text-3xl sm:text-5xl md:text-6xl font-display font-black text-foreground mb-1 sm:mb-2;
   }
 
   /* Section Titles */
   .section-title {
-    @apply text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6;
+    @apply text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4 sm:mb-6;
   }
 
   .section-subtitle {
-    @apply text-lg md:text-xl text-foreground/70 max-w-2xl;
+    @apply text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl;
   }
 
   /* Animated Underline */
@@ -806,14 +806,40 @@
   transform: scale(1.1);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .chatbot-panel {
     right: 12px;
     bottom: 84px;
     width: calc(100vw - 24px);
+    max-height: calc(100svh - 120px);
+    border-radius: 16px;
   }
   .chatbot-toggle {
     right: 16px;
     bottom: 20px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Safe area for iOS notch/home indicator */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .chatbot-toggle {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .chatbot-panel {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .chatbot-input-area {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Reduced motion for accessibility & battery saving */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

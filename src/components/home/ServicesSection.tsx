@@ -36,9 +36,9 @@ const ServicesSection = () => {
       <div className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.02] rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-foreground/[0.02] rounded-full blur-3xl" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <AnimatedSection>
-          <div className="text-center mb-16">
+          <div className="text-center mb-12 sm:mb-16">
             <motion.span
               initial={{ opacity: 0, letterSpacing: "0.5em" }}
               whileInView={{ opacity: 1, letterSpacing: "0.2em" }}
@@ -56,7 +56,7 @@ const ServicesSection = () => {
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.title}

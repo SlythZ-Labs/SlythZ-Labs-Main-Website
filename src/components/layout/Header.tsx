@@ -39,7 +39,7 @@ const Header = () => {
           : "bg-transparent"
         }`}
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
@@ -91,7 +91,7 @@ const Header = () => {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              className="lg:hidden overflow-hidden pb-6"
+              className="lg:hidden overflow-hidden pb-6 max-h-[calc(100vh-80px)] overflow-y-auto"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -107,7 +107,7 @@ const Header = () => {
                   >
                     <Link
                       to={link.path}
-                      className={`py-2 font-medium transition-colors duration-200 block ${location.pathname === link.path
+                      className={`py-3 font-medium transition-colors duration-200 block text-base ${location.pathname === link.path
                           ? "text-primary"
                           : "text-muted-foreground hover:text-foreground"
                         }`}

@@ -51,7 +51,7 @@ const Contact = () => {
           animate={{ x: [0, -20, 0], y: [0, 20, 0], scale: [1, 1.15, 1] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         />
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.span initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Contact Us</motion.span>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="section-title mb-6">
@@ -67,7 +67,7 @@ const Contact = () => {
 
       {/* Form & Info */}
       <section className="py-20">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-16">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <h2 className="font-display text-2xl font-bold mb-6">Send Us a Message</h2>
@@ -94,7 +94,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="service" className="block text-sm font-medium mb-2">Service Interested In</label>
-                  <select id="service" name="service" value={formData.service} onChange={handleChange} className="w-full h-10 px-3 rounded-lg bg-card border border-border text-foreground">
+                  <select id="service" name="service" value={formData.service} onChange={handleChange} className="w-full min-h-[44px] h-10 px-3 rounded-lg bg-card border border-border text-foreground text-base">
                     <option value="">Select a service</option>
                     <option value="ai-ml">AI & Machine Learning</option>
                     <option value="web">Web Development</option>

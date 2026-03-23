@@ -84,7 +84,7 @@ const Careers = () => {
             </div>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
             {perks.map((perk, i) => (
               <motion.div
                 key={perk.title}

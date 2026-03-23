@@ -37,7 +37,7 @@ const IndustriesSection = () => {
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
           {industries.map((industry, i) => (
             <motion.div
               key={industry.title}

@@ -40,7 +40,7 @@ const About = () => {
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <motion.span
@@ -164,7 +164,7 @@ const About = () => {
 
           <div className="max-w-4xl mx-auto">
             <div className="relative">
-              <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-border" />
+              <div className="absolute left-[22px] md:left-1/2 top-0 bottom-0 w-0.5 bg-border" />
               {milestones.map((milestone, index) => (
                 <motion.div
                   key={milestone.year}
@@ -175,14 +175,14 @@ const About = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                 >
                   <motion.div
-                    className="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-16 h-16 bg-foreground rounded-full flex items-center justify-center font-display font-bold text-background z-10"
+                    className="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-12 h-12 md:w-16 md:h-16 bg-foreground rounded-full flex items-center justify-center font-display font-bold text-background text-xs md:text-base z-10"
                     whileInView={{ scale: [0, 1.1, 1] }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.15 }}
                   >
                     {milestone.year}
                   </motion.div>
-                  <div className={`ml-24 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
+                  <div className={`ml-16 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
                     <h3 className="font-display text-xl font-bold mb-2">{milestone.event}</h3>
                     <p className="text-foreground/60">{milestone.description}</p>
                   </div>
