@@ -124,8 +124,8 @@ const Contact = () => {
               <div className="glass-card mb-8">
                 <div className="space-y-4">
                   {[
-                    { icon: Mail, label: "Email Us", value: "hello@slythz.com", href: "mailto:hello@slythz.com" },
-                    { icon: Phone, label: "Call Us", value: "+1 (234) 567-8900", href: "tel:+12345678900" },
+                    { icon: Mail, label: "Email Us", value: "slythz@outlook.com", href: "mailto:slythz@outlook.com" },
+                    { icon: Phone, label: "Call Us", value: "+8801405314238", href: "tel:+8801405314238" },
                     { icon: Clock, label: "Business Hours", value: "24/7 Global Support", href: "" },
                   ].map((item, i) => (
                     <motion.div key={item.label} className="flex items-center gap-4" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }}>

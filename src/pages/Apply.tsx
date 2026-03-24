@@ -122,7 +122,7 @@ const Apply = () => {
         throw new Error("Submission failed");
       }
     } catch {
-      alert("Something went wrong. Please try again or email us directly at hello@slythz.com");
+      alert("Something went wrong. Please try again or email us directly at slythz@outlook.com");
     } finally {
       setIsSubmitting(false);
     }
@@ -563,18 +563,18 @@ const Apply = () => {
                 </p>
                 <div className="space-y-2">
                   <a
-                    href="mailto:hello@slythz.com"
+                    href="mailto:slythz@outlook.com"
                     className="flex items-center gap-2 text-sm text-foreground/60 hover:text-foreground transition-colors"
                   >
                     <Mail size={16} />
-                    hello@slythz.com
+                    slythz@outlook.com
                   </a>
                   <a
-                    href="tel:+12345678900"
+                    href="tel:+8801405314238"
                     className="flex items-center gap-2 text-sm text-foreground/60 hover:text-foreground transition-colors"
                   >
                     <Phone size={16} />
-                    +1 (234) 567-8900
+                    +8801405314238
                   </a>
                 </div>
               </div>
