@@ -160,19 +160,19 @@ const Footer = () => {
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-primary flex-shrink-0" />
                 <a
-                  href="mailto:hello@slythz.com"
+                  href="mailto:slythz@outlook.com"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
-                  hello@slythz.com
+                  slythz@outlook.com
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-primary flex-shrink-0" />
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+8801405314238"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
-                  +1 (234) 567-890
+                  +8801405314238
                 </a>
               </li>
             </ul>
