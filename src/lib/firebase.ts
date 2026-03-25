@@ -23,9 +23,24 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// Initialize Firebase safely
+let app;
+let analytics;
+let db;
+let auth;
 
-export const db = getFirestore(app);
-export const auth = getAuth(app);
+try {
+  // Only attempt to initialize if we have at least an API key
+  if (firebaseConfig.apiKey) {
+    app = initializeApp(firebaseConfig);
+    analytics = getAnalytics(app);
+    db = getFirestore(app);
+    auth = getAuth(app);
+  } else {
+    console.warn("Firebase config is missing (API key not found). Admin/Auth features will not work.");
+  }
+} catch (error) {
+  console.error("Failed to initialize Firebase:", error);
+}
+
+export { db, auth, analytics, app };
