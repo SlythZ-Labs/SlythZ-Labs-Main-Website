@@ -35,8 +35,8 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMobileMenuOpen
-          ? "bg-background/95 backdrop-blur-xl border-b border-border"
-          : "bg-transparent"
+        ? "bg-background/95 backdrop-blur-xl border-b border-border"
+        : "bg-transparent"
         }`}
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -49,7 +49,7 @@ const Header = () => {
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
             />
             <span className="font-display text-xl font-bold tracking-wider">
-              SLYTHZ Labs
+              SLYTHZ LABS
             </span>
           </Link>
 
@@ -60,8 +60,8 @@ const Header = () => {
                 key={link.path}
                 to={link.path}
                 className={`animated-underline font-medium transition-colors duration-200 ${location.pathname === link.path
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-foreground"
                   }`}
               >
                 {link.name}
@@ -108,8 +108,8 @@ const Header = () => {
                     <Link
                       to={link.path}
                       className={`py-3 font-medium transition-colors duration-200 block text-base ${location.pathname === link.path
-                          ? "text-primary"
-                          : "text-muted-foreground hover:text-foreground"
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
                       {link.name}

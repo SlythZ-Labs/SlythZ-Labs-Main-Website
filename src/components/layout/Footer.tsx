@@ -85,7 +85,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-3 mb-6">
               <img src={logo} alt="SlythZ Logo" className="h-12 w-auto" />
               <span className="font-display text-2xl font-bold tracking-wider">
-                SLYTHZ
+                SLYTHZ LABS
               </span>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-sm leading-relaxed">
@@ -154,7 +154,7 @@ const Footer = () => {
                 <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
                 <span className="text-muted-foreground">
                   Global Offices:<br />
-                  USA • UK • UAE • Singapore • Australia
+                  USA • Australia • Bangladesh
                 </span>
               </li>
               <li className="flex items-center gap-3">
@@ -185,7 +185,7 @@ const Footer = () => {
         <div className="container mx-auto px-6 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-muted-foreground text-sm">
-              © {currentYear} SlythZ Labs. All rights reserved.
+              © {currentYear} SlythZ LABS. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm">
               <Link
