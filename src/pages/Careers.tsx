@@ -7,6 +7,12 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
 import { getJobs, type Job } from "@/lib/jobs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const perks = [
   { icon: Rocket, title: "Growth Opportunities", description: "Rapid career advancement in a fast-growing startup environment." },
@@ -168,29 +174,45 @@ const Careers = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  whileHover={{ x: 8 }}
-                  className="service-card flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="service-card flex flex-col gap-4"
                 >
-                  <div>
-                    <h3 className="font-display text-xl font-bold mb-2">{job.title}</h3>
-                    <div className="flex flex-wrap gap-4 text-sm text-foreground/60">
-                      <span className="flex items-center gap-1">
-                        <Briefcase size={14} /> {job.department}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MapPin size={14} /> {job.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock size={14} /> {job.type}
-                      </span>
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <h3 className="font-display text-xl font-bold mb-2">{job.title}</h3>
+                      <div className="flex flex-wrap gap-4 text-sm text-foreground/60 mb-2">
+                        <span className="flex items-center gap-1">
+                          <Briefcase size={14} /> {job.department}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <MapPin size={14} /> {job.location}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock size={14} /> {job.type}
+                        </span>
+                      </div>
                     </div>
+                    <Button asChild size="sm" variant="outline" className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background whitespace-nowrap shrink-0 mt-2 md:mt-0">
+                      <Link to={`/apply?position=${encodeURIComponent(job.title)}`}>
+                        Apply Now
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
                   </div>
-                  <Button asChild size="sm" variant="outline" className="border-foreground/20 text-foreground hover:bg-foreground hover:text-background whitespace-nowrap">
-                    <Link to={`/apply?position=${encodeURIComponent(job.title)}`}>
-                      Apply Now
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
+
+                  {job.description && (
+                    <Accordion type="single" collapsible className="w-full border-t border-foreground/10">
+                      <AccordionItem value="description" className="border-none">
+                        <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
+                          Job Description
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
+                            {job.description}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  )}
                 </motion.div>
               ))}
           </div>
