@@ -199,46 +199,40 @@ const Careers = () => {
                     </Button>
                   </div>
 
-                  {(job.description || job.requirements || job.benefits) && (
-                    <Accordion type="multiple" className="w-full border-t border-foreground/10">
-                      {job.description && (
-                        <AccordionItem value="description" className="border-b border-foreground/5 last:border-none">
-                          <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
-                            Job Description
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
-                              {job.description}
-                            </div>
-                          </AccordionContent>
-                        </AccordionItem>
-                      )}
-                      {job.requirements && (
-                        <AccordionItem value="requirements" className="border-b border-foreground/5 last:border-none">
-                          <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
-                            Requirements
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
-                              {job.requirements}
-                            </div>
-                          </AccordionContent>
-                        </AccordionItem>
-                      )}
-                      {job.benefits && (
-                        <AccordionItem value="benefits" className="border-b border-foreground/5 last:border-none">
-                          <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
-                            Benefits
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
-                              {job.benefits}
-                            </div>
-                          </AccordionContent>
-                        </AccordionItem>
-                      )}
-                    </Accordion>
-                  )}
+                  <Accordion type="multiple" className="w-full border-t border-foreground/10 mt-2">
+                    <AccordionItem value="description" className="border-b border-foreground/5 last:border-none">
+                      <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
+                        Job Description
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
+                          {job.description || "No description provided."}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                    
+                    <AccordionItem value="requirements" className="border-b border-foreground/5 last:border-none">
+                      <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
+                        Requirements
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
+                          {job.requirements || "No specific requirements listed."}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="benefits" className="border-b border-foreground/5 last:border-none">
+                      <AccordionTrigger className="text-sm py-3 hover:no-underline text-foreground/70 hover:text-foreground">
+                        Benefits
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="text-foreground/80 whitespace-pre-wrap text-[15px] leading-relaxed pb-4">
+                          {job.benefits || "No specific benefits listed."}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
                 </motion.div>
               ))}
           </div>
