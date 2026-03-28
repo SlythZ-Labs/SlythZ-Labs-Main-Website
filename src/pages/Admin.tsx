@@ -38,6 +38,8 @@ const emptyForm: JobFormData = {
   location: "",
   type: "Full-time",
   description: "",
+  requirements: "",
+  benefits: "",
 };
 
 /* ─── component ─── */
@@ -105,6 +107,8 @@ const Admin = () => {
       location: job.location,
       type: job.type,
       description: job.description,
+      requirements: job.requirements || "",
+      benefits: job.benefits || "",
     });
     setShowModal(true);
   };
@@ -434,6 +438,36 @@ const Admin = () => {
                       setForm({ ...form, description: e.target.value })
                     }
                     placeholder="Briefly describe the role, responsibilities, and requirements…"
+                    rows={4}
+                    className="bg-card border-border"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    <FileText className="inline w-4 h-4 mr-1.5 -mt-0.5" />
+                    Requirements
+                  </label>
+                  <Textarea
+                    value={form.requirements || ""}
+                    onChange={(e) =>
+                      setForm({ ...form, requirements: e.target.value })
+                    }
+                    placeholder="List the key requirements and qualifications…"
+                    rows={4}
+                    className="bg-card border-border"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    <FileText className="inline w-4 h-4 mr-1.5 -mt-0.5" />
+                    Benefits
+                  </label>
+                  <Textarea
+                    value={form.benefits || ""}
+                    onChange={(e) =>
+                      setForm({ ...form, benefits: e.target.value })
+                    }
+                    placeholder="List the perks and benefits…"
                     rows={4}
                     className="bg-card border-border"
                   />

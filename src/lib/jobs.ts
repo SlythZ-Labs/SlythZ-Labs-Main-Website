@@ -18,6 +18,8 @@ export interface Job {
   location: string;
   type: string;
   description: string;
+  requirements?: string;
+  benefits?: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
