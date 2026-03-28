@@ -32,31 +32,6 @@ export default defineConfig(({ mode }) => ({
 
     rollupOptions: {
       output: {
-        // Split vendor code into cacheable chunks
-        manualChunks: (id) => {
-          // React core
-          if (id.includes("node_modules/react") ||
-            id.includes("node_modules/react-dom") ||
-            id.includes("node_modules/react-router")) {
-            return "vendor-react";
-          }
-          // Radix UI (shadcn peer dep — can be large)
-          if (id.includes("node_modules/@radix-ui")) {
-            return "vendor-radix";
-          }
-          // Framer Motion — isolate because it's heavy (~140 kB)
-          if (id.includes("node_modules/framer-motion")) {
-            return "vendor-motion";
-          }
-          // Lucide icons
-          if (id.includes("node_modules/lucide-react")) {
-            return "vendor-icons";
-          }
-          // Everything else in node_modules → shared vendor chunk
-          if (id.includes("node_modules")) {
-            return "vendor-misc";
-          }
-        },
 
         // Predictable file naming for long-term caching
         chunkFileNames: "assets/js/[name]-[hash].js",
