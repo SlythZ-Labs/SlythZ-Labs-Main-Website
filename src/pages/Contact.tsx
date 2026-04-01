@@ -8,6 +8,8 @@ import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
+import { db } from "@/lib/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 const offices = [
   { city: "Dhaka", country: "Bangladesh", address: "98, Sukrabad, Dhanmondi Dhaka 1207", phone: "+880 1621-007192", email: "slythz@outlook.com" },
@@ -28,30 +30,23 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/slythz@outlook.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          company: formData.company,
-          phone: formData.phone,
-          service: formData.service,
-          message: formData.message,
-          _subject: `New Contact Form Submission from ${formData.name}`,
-        }),
+      if (!db) throw new Error("Database not available");
+
+      await addDoc(collection(db, "contactMessages"), {
+        name: formData.name,
+        email: formData.email,
+        company: formData.company || "",
+        phone: formData.phone || "",
+        service: formData.service || "",
+        message: formData.message,
+        createdAt: serverTimestamp(),
+        status: "unread",
       });
 
-      if (response.ok) {
-        toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
-        setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
-      } else {
-        toast({ title: "Failed to send", description: "Please try again later or email us directly.", variant: "destructive" });
-      }
+      toast({ title: "Message Sent! ✓", description: "We'll get back to you within 24 hours." });
+      setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
     } catch (error) {
+      console.error("Contact form error:", error);
       toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
