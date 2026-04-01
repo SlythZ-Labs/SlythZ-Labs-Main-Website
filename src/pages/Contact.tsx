@@ -26,10 +26,36 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
-    setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
-    setIsSubmitting(false);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/slythz@outlook.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          phone: formData.phone,
+          service: formData.service,
+          message: formData.message,
+          _subject: `New Contact Form Submission from ${formData.name}`,
+        }),
+      });
+
+      if (response.ok) {
+        toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
+        setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
+      } else {
+        toast({ title: "Failed to send", description: "Please try again later or email us directly.", variant: "destructive" });
+      }
+    } catch (error) {
+      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
