@@ -4,7 +4,7 @@ import { Target, Eye, Users, Award, Globe, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { motion } from "framer-motion";
-import logo from "@/assets/slythz-logo.png";
+
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 
 const values = [

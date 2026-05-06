@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "@/assets/slythz-logo.png";
+import { useThemedLogo } from "@/hooks/useThemedLogo";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import {
@@ -44,6 +44,7 @@ const emptyForm: JobFormData = {
 
 /* ─── component ─── */
 const Admin = () => {
+  const logo = useThemedLogo();
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);

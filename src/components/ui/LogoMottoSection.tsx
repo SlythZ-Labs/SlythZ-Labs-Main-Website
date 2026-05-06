@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import logo from "@/assets/slythz-logo.png";
+import { useThemedLogo } from "@/hooks/useThemedLogo";
 
 const LogoMottoSection = () => {
+  const logo = useThemedLogo();
   return (
     <section className="py-20">
       <div className="container mx-auto px-6">

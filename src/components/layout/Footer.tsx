@@ -3,9 +3,10 @@ import { Mail, Phone, MapPin, Linkedin, Twitter, Github, ArrowRight } from "luci
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import logo from "@/assets/slythz-logo.png";
+import { useThemedLogo } from "@/hooks/useThemedLogo";
 
 const Footer = () => {
+  const logo = useThemedLogo();
   const currentYear = new Date().getFullYear();
 
   const services = [

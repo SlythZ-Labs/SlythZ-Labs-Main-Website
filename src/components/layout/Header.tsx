@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/slythz-logo.png";
+import { useThemedLogo } from "@/hooks/useThemedLogo";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -16,6 +16,7 @@ const navLinks = [
 ];
 
 const Header = () => {
+  const logo = useThemedLogo();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
