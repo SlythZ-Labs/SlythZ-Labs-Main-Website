@@ -78,14 +78,17 @@ const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-foreground"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile: Theme Toggle + Menu Button */}
+          <div className="lg:hidden flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 text-foreground"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </nav>
 
         {/* Mobile Menu */}
@@ -117,10 +120,7 @@ const Header = () => {
                     </Link>
                   </motion.div>
                 ))}
-                <div className="flex items-center gap-3 pt-2">
-                  <ThemeToggle />
-                  <span className="text-sm text-muted-foreground">Toggle theme</span>
-                </div>
+
                 <Button asChild className="btn-hero mt-2">
                   <Link to="/contact">Schedule a Call</Link>
                 </Button>

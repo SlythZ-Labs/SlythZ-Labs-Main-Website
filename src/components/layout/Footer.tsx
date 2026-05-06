@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Github, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Twitter, Github, Facebook, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -95,13 +95,16 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { icon: Linkedin, label: "LinkedIn" },
-                { icon: Twitter, label: "Twitter" },
-                { icon: Github, label: "GitHub" },
+                { icon: Twitter,  label: "X (Twitter)", href: "https://x.com/slythzlabs" },
+                { icon: Facebook, label: "Facebook",    href: "https://www.facebook.com/profile.php?id=61574437486274" },
+                { icon: Linkedin, label: "LinkedIn",    href: "https://www.linkedin.com/company/slythzlabs" },
+                { icon: Github,   label: "GitHub",      href: "https://github.com/SlythZ-Labs" },
               ].map((social) => (
                 <motion.a
                   key={social.label}
-                  href="#"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.15, y: -3 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
