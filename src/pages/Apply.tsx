@@ -20,8 +20,14 @@ import { Textarea } from "@/components/ui/textarea";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
+import { sendEmailViaBackendAPI, ICareerSubmissionPayload } from "@/lib/integrations/email";
 
-const FORMSUBMIT_URL = "https://formsubmit.co/yeaminmahmudres@outlook.com";
+const fileToBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.readAsDataURL(file);
+  reader.onload = () => resolve(reader.result as string);
+  reader.onerror = error => reject(error);
+});
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = [
@@ -96,30 +102,24 @@ const Apply = () => {
     setIsSubmitting(true);
 
     try {
-      const data = new FormData();
-      data.append("Name", formData.name);
-      data.append("Email", formData.email);
-      data.append("Phone", formData.phone);
-      data.append("LinkedIn", formData.linkedin || "Not provided");
-      data.append("Position", formData.position || "General Application");
-      data.append("Cover Letter", formData.coverLetter || "Not provided");
-      data.append("attachment", cvFile);
-      data.append("_subject", `New Job Application: ${formData.position || "General"} — ${formData.name}`);
-      data.append("_captcha", "false");
-      data.append("_template", "table");
+      const base64File = await fileToBase64(cvFile);
+      
+      const payload: ICareerSubmissionPayload = {
+        fullName: formData.name,
+        email: formData.email,
+        phone: formData.phone || undefined,
+        roleApplied: formData.position || "General Application",
+        portfolioUrl: formData.linkedin || undefined,
+        resumeFile: base64File,
+        coverLetter: formData.coverLetter || undefined,
+      };
 
-      const response = await fetch(FORMSUBMIT_URL, {
-        method: "POST",
-        headers: {
-          "Accept": "application/json"
-        },
-        body: data,
-      });
+      const result = await sendEmailViaBackendAPI('/api/v1/careers', payload);
 
-      if (response.ok) {
+      if (result.success) {
         setIsSubmitted(true);
       } else {
-        throw new Error("Submission failed");
+        throw new Error(result.error);
       }
     } catch {
       alert("Something went wrong. Please try again or email us directly at slythz@outlook.com");

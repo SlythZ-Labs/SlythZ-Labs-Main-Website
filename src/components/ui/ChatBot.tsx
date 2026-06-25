@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react";
+import { sendEmailViaBackendAPI, IChatTicketPayload } from "@/lib/integrations/email";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -147,6 +148,26 @@ const ChatBot = () => {
     }
   }, [isOpen]);
 
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+    
+    // If user sent messages, save session
+    const hasUserMessages = messages.some(m => m.role === 'user');
+    if (hasUserMessages) {
+      const payload: IChatTicketPayload = {
+        sessionId: Math.random().toString(36).substring(2, 10),
+        timestamp: new Date().toISOString(),
+        conversationHistory: messages.map(m => ({
+          role: m.role,
+          text: m.text
+        }))
+      };
+      
+      // Fire and forget
+      sendEmailViaBackendAPI('/api/v1/chatbot', payload).catch(console.error);
+    }
+  }, [messages]);
+
   const sendMessage = useCallback(
     (text: string) => {
       if (!text.trim()) return;
@@ -218,7 +239,7 @@ const ChatBot = () => {
                   <span>AI</span>
                 </div>
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleClose}
                   className="chatbot-close-btn"
                   aria-label="Close chat"
                 >
@@ -286,7 +307,7 @@ const ChatBot = () => {
 
       {/* ── Toggle Button ── */}
       <motion.button
-        onClick={() => setIsOpen((o) => !o)}
+        onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
         className={`chatbot-toggle ${isOpen ? "open" : ""}`}
         aria-label={isOpen ? "Close chat" : "Open chat"}
         whileHover={{ scale: 1.08 }}

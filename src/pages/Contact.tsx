@@ -8,16 +8,12 @@ import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { sendEmailViaBackendAPI, IContactMessagePayload } from "@/lib/integrations/email";
 
 const offices = [
   { city: "Dhaka", country: "Bangladesh", address: "98, Sukrabad, Dhanmondi Dhaka 1207", phone: "+880 1621-007192", email: "slythz@outlook.com" },
   { city: "Darwin", country: "Australia", address: "Rapid Creek, Northern Territory 0810", phone: "+61 456 733 897", email: "au@slythz.com" },
   { city: "New York", country: "USA", address: "350 Fifth Avenue, Suite 4800", phone: "+1 (212) 555-0123", email: "usa@slythz.com" },
-  // { city: "London", country: "UK", address: "100 Liverpool Street, EC2M 2AT", phone: "+44 20 7123 4567", email: "uk@slythz.com" },
-  // { city: "Dubai", country: "UAE", address: "DIFC, Gate Building, Level 15", phone: "+971 4 123 4567", email: "uae@slythz.com" },
-  // { city: "Singapore", country: "Singapore", address: "1 Raffles Place, Tower One", phone: "+65 6123 4567", email: "sg@slythz.com" },
 ];
 
 const Contact = () => {
@@ -30,18 +26,22 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      if (!db) throw new Error("Database not available");
-
-      await addDoc(collection(db, "contactMessages"), {
-        name: formData.name,
+      const payload: IContactMessagePayload = {
+        fullName: formData.name,
         email: formData.email,
-        company: formData.company || "",
-        phone: formData.phone || "",
-        service: formData.service || "",
+        phone: formData.phone || undefined,
+        company: formData.company || undefined,
+        subject: formData.service 
+          ? `Service Inquiry: ${formData.service}` 
+          : (formData.company ? `Inquiry from ${formData.company}` : "New Contact Form Message"),
         message: formData.message,
-        createdAt: serverTimestamp(),
-        status: "unread",
-      });
+      };
+
+      const result = await sendEmailViaBackendAPI('/api/v1/contact', payload);
+      
+      if (!result.success) {
+        throw new Error(result.error);
+      }
 
       toast({ title: "Message Sent! ✓", description: "We'll get back to you within 24 hours." });
       setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
