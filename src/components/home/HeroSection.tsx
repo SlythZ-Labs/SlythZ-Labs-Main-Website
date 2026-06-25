@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Magnetic from "@/components/ui/Magnetic";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
@@ -212,22 +213,26 @@ const HeroSection = () => {
             transition={{ duration: 0.7, delay: 1.0 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
           >
-            <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-              <Button asChild className="btn-hero group">
-                <Link to="/contact">
-                  Get Started
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-              <Button asChild variant="outline" className="btn-hero-outline">
-                <Link to="/about">
-                  <Play className="mr-2 h-5 w-5" />
-                  Watch Our Story
-                </Link>
-              </Button>
-            </motion.div>
+            <Magnetic range={20}>
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Button asChild className="btn-hero group">
+                  <Link to="/contact">
+                    Get Started
+                    <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </Button>
+              </motion.div>
+            </Magnetic>
+            <Magnetic range={20}>
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Button asChild variant="outline" className="btn-hero-outline">
+                  <Link to="/about">
+                    <Play className="mr-2 h-5 w-5" />
+                    Watch Our Story
+                  </Link>
+                </Button>
+              </motion.div>
+            </Magnetic>
           </motion.div>
 
           {/* Stats */}

@@ -1,6 +1,7 @@
 import { Lightbulb, Users, Code2, Rocket } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const steps = [
   { number: "01", icon: Lightbulb, title: "Discovery & Strategy", description: "We start with a comprehensive audit of your needs, leveraging AI-powered insights to create a strategic blueprint for success." },
@@ -10,8 +11,17 @@ const steps = [
 ];
 
 const ProcessSection = () => {
+  const containerRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "center center"]
+  });
+  
+  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section ref={containerRef} className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -34,11 +44,11 @@ const ProcessSection = () => {
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 relative">
           {steps.map((step, index) => (
             <motion.div
               key={step.number}
-              className="relative group"
+              className="relative group z-10"
               initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, y: 30 }}
               whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true }}
@@ -52,14 +62,19 @@ const ProcessSection = () => {
               whileHover={{ y: -8 }}
             >
               {index < steps.length - 1 && (
-                <motion.div
-                  className="hidden lg:block absolute top-16 left-1/2 w-full h-0.5"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.5 + index * 0.2 }}
-                  style={{ background: "linear-gradient(to right, hsl(0 0% 0% / 0.2), hsl(0 0% 0% / 0.05))", transformOrigin: "left" }}
-                />
+                <div className="hidden lg:block absolute top-16 left-[50%] w-full h-[2px] z-[-1] pointer-events-none">
+                  <svg width="100%" height="20" style={{ overflow: "visible" }}>
+                    <motion.path
+                      d="M 0 0 C 100 0, 150 20, 300 0" // Slight organic wave to the connecting line
+                      stroke="hsl(343 85% 50% / 0.5)"
+                      strokeWidth="2"
+                      fill="none"
+                      style={{ pathLength }}
+                      strokeDasharray="4 4"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </div>
               )}
 
               <div className="relative bg-card border border-border rounded-2xl p-8 hover:border-foreground/20 transition-all duration-300 animated-border">

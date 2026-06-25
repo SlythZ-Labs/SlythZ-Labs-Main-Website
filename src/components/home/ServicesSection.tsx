@@ -3,6 +3,7 @@ import {
   Brain, Globe, Smartphone, Cloud, BarChart3, Shield, ArrowRight, Microscope, Atom,
 } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import TiltCard from "@/components/ui/TiltCard";
 import { motion, type Variants } from "framer-motion";
 
 const services = [
@@ -65,28 +66,30 @@ const ServicesSection = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              whileHover={{ y: -12, scale: 1.02 }}
+              whileHover={{ y: -12 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <Link to={service.link} className="service-card animated-border group block h-full">
-                <motion.div
-                  className="icon-container mb-6"
-                  whileHover={{ rotate: [0, -10, 10, -5, 0], scale: 1.15 }}
-                  transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
-                >
-                  <service.icon size={28} />
-                </motion.div>
-                <h3 className="font-display text-xl font-bold mb-3 group-hover:text-foreground transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  {service.description}
-                </p>
-                <span className="inline-flex items-center text-foreground font-medium text-sm">
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-2" />
-                </span>
-              </Link>
+              <TiltCard className="h-full">
+                <Link to={service.link} className="service-card animated-border group block h-full">
+                  <motion.div
+                    className="icon-container mb-6"
+                    whileHover={{ rotate: [0, -10, 10, -5, 0], scale: 1.15 }}
+                    transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
+                  >
+                    <service.icon size={28} />
+                  </motion.div>
+                  <h3 className="font-display text-xl font-bold mb-3 group-hover:text-foreground transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    {service.description}
+                  </p>
+                  <span className="inline-flex items-center text-foreground font-medium text-sm">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-2" />
+                  </span>
+                </Link>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
