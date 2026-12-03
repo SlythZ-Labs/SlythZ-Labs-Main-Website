@@ -310,12 +310,6 @@ const ChatBot = () => {
         onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
         className={`chatbot-toggle ${isOpen ? "open" : ""}`}
         aria-label={isOpen ? "Close chat" : "Open chat"}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.93 }}
-        animate={isOpen ? {} : { y: [0, -5, 0] }}
-        transition={
-          isOpen ? {} : { repeat: Infinity, duration: 3.5, ease: "easeInOut" }
-        }
       >
         <MessageCircle size={22} />
 

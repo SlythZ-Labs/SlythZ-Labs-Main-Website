@@ -15,17 +15,16 @@ const industries = [
 const IndustriesSection = () => {
   return (
     <section className="py-24 bg-card/50 relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-foreground/[0.02] rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
         <AnimatedSection>
           <div className="text-center mb-16">
             <motion.span
-              initial={{ opacity: 0, letterSpacing: "0.5em" }}
-              whileInView={{ opacity: 1, letterSpacing: "0.2em" }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-muted-foreground font-semibold uppercase text-sm mb-4 block"
+              className="text-muted-foreground font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               Industries
             </motion.span>
@@ -51,7 +50,6 @@ const IndustriesSection = () => {
                 stiffness: 200,
                 damping: 18,
               }}
-              whileHover={{ y: -10, scale: 1.05 }}
             >
               <Link
                 to={`/industries#${industry.id}`}
@@ -59,7 +57,6 @@ const IndustriesSection = () => {
               >
                 <motion.div
                   className="w-16 h-16 mx-auto rounded-xl bg-foreground/5 flex items-center justify-center mb-4 group-hover:bg-foreground group-hover:text-background transition-all duration-300"
-                  whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
                   <industry.icon size={28} />
@@ -73,7 +70,7 @@ const IndustriesSection = () => {
 
         <AnimatedSection delay={0.3}>
           <div className="text-center mt-16">
-            <motion.div whileHover={{ x: 8 }} className="inline-block">
+            <motion.div className="inline-block">
               <Link
                 to="/industries"
                 className="inline-flex items-center gap-2 text-lg font-semibold text-foreground hover:gap-4 transition-all duration-300"

@@ -22,17 +22,16 @@ const ProcessSection = () => {
 
   return (
     <section ref={containerRef} id="how-it-works" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
 
       <div className="container mx-auto px-6 relative z-10">
         <AnimatedSection>
           <div className="text-center mb-16">
             <motion.span
-              initial={{ opacity: 0, letterSpacing: "0.5em" }}
-              whileInView={{ opacity: 1, letterSpacing: "0.2em" }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-muted-foreground font-semibold uppercase text-sm mb-4 block"
+              className="text-muted-foreground font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               How It Works
             </motion.span>
@@ -58,7 +57,6 @@ const ProcessSection = () => {
                 stiffness: 150,
                 damping: 18,
               }}
-              whileHover={{ y: -8 }}
             >
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-16 left-[50%] w-full h-[2px] z-[-1] pointer-events-none">
@@ -88,7 +86,6 @@ const ProcessSection = () => {
                 </motion.div>
                 <motion.div
                   className="icon-container mb-6"
-                  whileHover={{ rotate: [0, -15, 15, 0], scale: 1.1 }}
                   transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
                 >
                   <step.icon size={28} />

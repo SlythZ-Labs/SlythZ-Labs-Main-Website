@@ -28,7 +28,7 @@ export default {
           "Noto Sans",
           "sans-serif",
         ],
-        display: ["Orbitron", "Inter", "sans-serif"],
+        display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["Lora", "ui-serif", "Georgia", "Cambria", "Times New Roman", "Times", "serif"],
         mono: [
           "Space Mono",

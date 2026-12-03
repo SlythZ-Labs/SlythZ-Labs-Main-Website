@@ -48,7 +48,7 @@ const Header = () => {
             <img
               src={logo}
               alt="SlythZ Logo"
-              className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
+              className="h-10 w-auto"
             />
             <span className="font-display text-xl font-bold tracking-wider">
               SLYTHZ LABS

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Brain, Bot, BarChart3, Plug, Code2, ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import TiltCard from "@/components/ui/TiltCard";
 import { motion, type Variants } from "framer-motion";
 
 const services = [
@@ -29,18 +28,16 @@ const cardVariants: Variants = {
 const ServicesSection = () => {
   return (
     <section className="py-24 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.02] rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-foreground/[0.02] rounded-full blur-3xl" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <AnimatedSection>
           <div className="text-center mb-12 sm:mb-16">
             <motion.span
-              initial={{ opacity: 0, letterSpacing: "0.5em" }}
-              whileInView={{ opacity: 1, letterSpacing: "0.2em" }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-muted-foreground font-semibold uppercase text-sm mb-4 block"
+              className="text-muted-foreground font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               What We Build
             </motion.span>
@@ -62,14 +59,12 @@ const ServicesSection = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              whileHover={{ y: -12 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <TiltCard className="h-full">
+              <div className="h-full">
                 <Link to={service.link} className="service-card animated-border group block h-full">
                   <motion.div
                     className="icon-container mb-6"
-                    whileHover={{ rotate: [0, -10, 10, -5, 0], scale: 1.15 }}
                     transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
                   >
                     <service.icon size={28} />
@@ -85,14 +80,14 @@ const ServicesSection = () => {
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-2" />
                   </span>
                 </Link>
-              </TiltCard>
+              </div>
             </motion.div>
           ))}
         </div>
 
         <AnimatedSection delay={0.3}>
           <div className="text-center mt-16">
-            <motion.div whileHover={{ x: 8 }} className="inline-block">
+            <motion.div className="inline-block">
               <Link
                 to="/services"
                 className="inline-flex items-center gap-2 text-lg font-semibold text-foreground hover:gap-4 transition-all duration-300"

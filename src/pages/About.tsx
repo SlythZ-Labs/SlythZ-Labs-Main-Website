@@ -27,17 +27,6 @@ const About = () => {
     <>
       {/* Hero Section */}
       <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
-        <motion.div
-          className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-          animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/3 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl"
-          animate={{ x: [0, 20, 0], y: [0, -25, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -135,11 +124,9 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                whileHover={{ y: -8, scale: 1.03 }}
               >
                 <motion.div
                   className="icon-container mx-auto mb-6"
-                  whileHover={{ rotate: 10, scale: 1.1 }}
                 >
                   <value.icon size={28} />
                 </motion.div>
@@ -208,7 +195,6 @@ const About = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.05, y: -4 }}
               >
                 <div className="stat-number">{stat.num}</div>
                 <p className="text-foreground/60 font-medium">{stat.label}</p>

@@ -25,17 +25,6 @@ const Services = () => {
     <>
       {/* Hero Section */}
       <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
-        <motion.div
-          className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-          animate={{ x: [0, -20, 0], y: [0, 20, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/4 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
@@ -86,7 +75,6 @@ const Services = () => {
                 <div className={index % 2 === 1 ? "md:order-2" : ""}>
                   <motion.div
                     className="icon-container mb-6"
-                    whileHover={{ rotate: 15, scale: 1.15 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <service.icon size={32} />

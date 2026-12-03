@@ -115,7 +115,7 @@ const Footer = () => {
                 <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" value={newsWebsite} onChange={(e) => setNewsWebsite(e.target.value)} />
                 </div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                <motion.div>
                   <Button type="submit" disabled={newsState === "sending"} className="btn-hero whitespace-nowrap">
                     {newsState === "sending" ? "Subscribing…" : "Subscribe"}
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -166,8 +166,6 @@ const Footer = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.15, y: -3 }}
-                  whileTap={{ scale: 0.95 }}
                   className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                   aria-label={social.label}
                 >

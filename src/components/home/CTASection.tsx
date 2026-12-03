@@ -16,16 +16,6 @@ const CTASection = () => {
   return (
     <section className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-foreground/[0.03] via-background to-foreground/[0.02]" />
-      <motion.div
-        className="absolute top-0 left-1/4 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-0 right-1/4 w-96 h-96 bg-foreground/[0.03] rounded-full blur-3xl"
-        animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <AnimatedSection>
@@ -50,7 +40,7 @@ const CTASection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <motion.div>
                 <Button asChild className="btn-hero group">
                   <Link to="/contact">
                     Talk to us
@@ -59,7 +49,7 @@ const CTASection = () => {
                 </Button>
               </motion.div>
               {COMPANY_PROFILE_URL && (
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                <motion.div>
                   <Button asChild variant="outline" className="btn-hero-outline">
                     <a href={COMPANY_PROFILE_URL} download>
                       <Download className="mr-2 h-5 w-5" />

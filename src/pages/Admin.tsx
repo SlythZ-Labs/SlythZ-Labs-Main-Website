@@ -237,12 +237,6 @@ const Admin = () => {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Ambient blobs */}
-      <motion.div
-        className="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-foreground/[0.02] rounded-full blur-3xl pointer-events-none"
-        animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="fixed inset-0 grid-pattern opacity-[0.015] pointer-events-none" />
 
       {/* ─── Header ─── */}
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/50">
@@ -310,7 +304,7 @@ const Admin = () => {
               listed
             </p>
           </div>
-          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+          <motion.div>
             <Button onClick={openAddModal} className="btn-hero">
               <Plus className="w-5 h-5 mr-2" />
               Add Position
@@ -394,8 +388,6 @@ const Admin = () => {
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
                   >
                     <Button
                       variant="outline"
@@ -408,8 +400,6 @@ const Admin = () => {
                     </Button>
                   </motion.div>
                   <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
                   >
                     <Button
                       variant="outline"
@@ -604,8 +594,6 @@ const Admin = () => {
                   Cancel
                 </Button>
                 <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
                 >
                   <Button
                     onClick={handleSave}

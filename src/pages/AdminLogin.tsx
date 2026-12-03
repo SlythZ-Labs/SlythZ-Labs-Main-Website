@@ -58,17 +58,6 @@ const AdminLogin = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
       {/* Ambient blobs */}
-      <motion.div
-        className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-foreground/[0.03] rounded-full blur-3xl"
-        animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-foreground/[0.04] rounded-full blur-3xl"
-        animate={{ x: [0, 25, 0], y: [0, -15, 0] }}
-        transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="absolute inset-0 grid-pattern opacity-[0.02]" />
 
       <motion.div
         initial={{ opacity: 0, y: 40, scale: 0.95 }}
@@ -156,7 +145,7 @@ const AdminLogin = () => {
               />
             </div>
 
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <motion.div>
               <Button
                 type="submit"
                 className="btn-hero w-full h-11"

@@ -143,17 +143,6 @@ const Apply = () => {
     <>
       {/* Hero */}
       <section className="pt-32 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
-        <motion.div
-          className="absolute top-0 left-0 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-          animate={{ x: [0, 25, 0], y: [0, -20, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 right-1/4 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl"
-          animate={{ x: [0, -20, 0], y: [0, 25, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
@@ -402,7 +391,7 @@ const Apply = () => {
                 )}
 
                 {/* Submit Button */}
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <motion.div>
                   <Button
                     type="submit"
                     className="btn-hero w-full"

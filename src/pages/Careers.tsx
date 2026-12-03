@@ -45,17 +45,6 @@ const Careers = () => {
     <>
       {/* Hero */}
       <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
-        <motion.div
-          className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-          animate={{ x: [0, -25, 0], y: [0, 15, 0] }}
-          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/4 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl"
-          animate={{ x: [0, 25, 0], y: [0, -20, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
@@ -108,11 +97,9 @@ const Careers = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                whileHover={{ y: -8 }}
               >
                 <motion.div
                   className="icon-container mx-auto mb-6"
-                  whileHover={{ rotate: 10, scale: 1.1 }}
                 >
                   <perk.icon size={28} />
                 </motion.div>

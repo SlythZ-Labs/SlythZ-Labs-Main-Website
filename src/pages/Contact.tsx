@@ -83,17 +83,6 @@ const Contact = () => {
     <>
       {/* Hero */}
       <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
-        <motion.div
-          className="absolute top-0 left-0 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl"
-          animate={{ x: [0, 20, 0], y: [0, -15, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 right-1/4 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl"
-          animate={{ x: [0, -20, 0], y: [0, 20, 0], scale: [1, 1.15, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        />
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.span initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Contact Us</motion.span>
@@ -158,7 +147,7 @@ const Contact = () => {
                   <label htmlFor="website">Leave this field empty</label>
                   <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
                 </div>
-                <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
+                <motion.div>
                   <Button type="submit" className="btn-hero w-full" disabled={isSubmitting}>
                     {isSubmitting ? "Sending..." : (<>Send Message<Send className="ml-2 h-5 w-5" /></>)}
                   </Button>
@@ -189,7 +178,7 @@ const Contact = () => {
               <h3 className="font-display text-xl font-bold mb-4">Our Global Offices</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {offices.map((office, i) => (
-                  <motion.div key={office.city} className="p-4 bg-card border border-border rounded-xl hover:border-foreground/20 transition-colors" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} whileHover={{ y: -4 }}>
+                  <motion.div key={office.city} className="p-4 bg-card border border-border rounded-xl hover:border-foreground/20 transition-colors" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}>
                     <h4 className="font-display font-semibold mb-1">{office.city}</h4>
                     <p className="text-foreground/50 text-sm mb-2">{office.country}</p>
                     <p className="text-foreground/50 text-sm mb-1">{office.address}</p>
