@@ -1,4 +1,3 @@
-import Layout from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import { Target, Eye, Users, Award, Globe, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,7 +24,7 @@ const certifications = ["AWS Partner", "Google Cloud Partner", "Agile Certified"
 
 const About = () => {
   return (
-    <Layout>
+    <>
       {/* Hero Section */}
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
@@ -242,7 +241,7 @@ const About = () => {
           </AnimatedSection>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

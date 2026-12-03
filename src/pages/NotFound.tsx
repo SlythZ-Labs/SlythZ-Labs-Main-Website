@@ -3,8 +3,10 @@ import { useEffect } from "react";
 import { Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useNoIndex } from "@/hooks/useNoIndex";
 
 const NotFound = () => {
+  useNoIndex();
   const location = useLocation();
 
   useEffect(() => {

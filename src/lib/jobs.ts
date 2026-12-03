@@ -11,6 +11,13 @@ import {
 } from "firebase/firestore";
 import { db } from "./firebase";
 
+const requireDb = () => {
+  if (!db) {
+    throw new Error("Firebase is not configured (missing VITE_FIREBASE_* settings).");
+  }
+  return db;
+};
+
 export interface Job {
   id: string;
   title: string;
@@ -29,14 +36,14 @@ export type JobFormData = Omit<Job, "id" | "createdAt" | "updatedAt">;
 const COLLECTION = "jobs";
 
 export async function getJobs(): Promise<Job[]> {
-  const q = query(collection(db, COLLECTION), orderBy("createdAt", "desc"));
+  const q = query(collection(requireDb(), COLLECTION), orderBy("createdAt", "desc"));
   const snapshot = await getDocs(q);
   return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Job));
 }
 
 export async function addJob(data: JobFormData): Promise<string> {
   const now = Timestamp.now();
-  const ref = await addDoc(collection(db, COLLECTION), {
+  const ref = await addDoc(collection(requireDb(), COLLECTION), {
     ...data,
     createdAt: now,
     updatedAt: now,
@@ -48,12 +55,12 @@ export async function updateJob(
   id: string,
   data: Partial<JobFormData>
 ): Promise<void> {
-  await updateDoc(doc(db, COLLECTION, id), {
+  await updateDoc(doc(requireDb(), COLLECTION, id), {
     ...data,
     updatedAt: Timestamp.now(),
   });
 }
 
 export async function deleteJob(id: string): Promise<void> {
-  await deleteDoc(doc(db, COLLECTION, id));
+  await deleteDoc(doc(requireDb(), COLLECTION, id));
 }

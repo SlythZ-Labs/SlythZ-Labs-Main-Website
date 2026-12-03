@@ -1,12 +1,10 @@
-import Layout from "@/components/layout/Layout";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import {
-  Upload,
   Send,
   CheckCircle2,
   FileText,
-  X,
+  Link2,
   ArrowLeft,
   User,
   Mail,
@@ -20,21 +18,8 @@ import { Textarea } from "@/components/ui/textarea";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { sendEmailViaBackendAPI, ICareerSubmissionPayload } from "@/lib/integrations/email";
-
-const fileToBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.readAsDataURL(file);
-  reader.onload = () => resolve(reader.result as string);
-  reader.onerror = error => reject(error);
-});
-
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ALLOWED_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-];
+import { submitApplication } from "@/lib/submissions";
+import { isValidEmail, isValidHttpUrl } from "@/lib/validators";
 
 const Apply = () => {
   const [searchParams] = useSearchParams();
@@ -46,83 +31,63 @@ const Apply = () => {
     phone: "",
     linkedin: "",
     position: positionFromUrl,
+    resumeUrl: "",
     coverLetter: "",
+    website: "",
   });
-  const [cvFile, setCvFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [fileError, setFileError] = useState("");
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [formError, setFormError] = useState("");
+  const [resumeError, setResumeError] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    if (e.target.name === "resumeUrl") setResumeError("");
     setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    setFileError("");
-
-    if (!file) {
-      setCvFile(null);
-      return;
-    }
-
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      setFileError("Please upload a PDF or Word document (.pdf, .doc, .docx)");
-      setCvFile(null);
-      return;
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      setFileError("File size must be under 5MB");
-      setCvFile(null);
-      return;
-    }
-
-    setCvFile(file);
-  };
-
-  const removeFile = () => {
-    setCvFile(null);
-    setFileError("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cvFile) {
-      setFileError("Please upload your CV/Resume");
+    setFormError("");
+
+    // Honeypot: real visitors never see or fill this field.
+    if (formData.website) {
+      setIsSubmitted(true);
+      return;
+    }
+
+    if (!isValidEmail(formData.email)) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+    if (!isValidHttpUrl(formData.resumeUrl)) {
+      setResumeError("Please paste a valid link (starting with https://) to your CV.");
+      return;
+    }
+    if (formData.linkedin && !isValidHttpUrl(formData.linkedin)) {
+      setFormError("Please enter a valid LinkedIn URL (starting with https://) or leave it empty.");
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const base64File = await fileToBase64(cvFile);
-      
-      const payload: ICareerSubmissionPayload = {
+      await submitApplication({
         fullName: formData.name,
         email: formData.email,
-        phone: formData.phone || undefined,
+        phone: formData.phone,
         roleApplied: formData.position || "General Application",
-        portfolioUrl: formData.linkedin || undefined,
-        resumeFile: base64File,
+        resumeUrl: formData.resumeUrl,
+        linkedinUrl: formData.linkedin || undefined,
         coverLetter: formData.coverLetter || undefined,
-      };
-
-      const result = await sendEmailViaBackendAPI('/api/v1/careers', payload);
-
-      if (result.success) {
-        setIsSubmitted(true);
-      } else {
-        throw new Error(result.error);
-      }
-    } catch {
-      alert("Something went wrong. Please try again or email us directly at slythz@outlook.com");
+      });
+      setIsSubmitted(true);
+    } catch (error) {
+      console.error("Application error:", error);
+      setFormError(
+        "We couldn't send your application. Please try again, or email us directly at slythz@outlook.com."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -131,7 +96,7 @@ const Apply = () => {
   // Success state
   if (isSubmitted) {
     return (
-      <Layout>
+      <>
         <section className="pt-32 pb-20 min-h-[80vh] flex items-center">
           <div className="container mx-auto px-6">
             <motion.div
@@ -170,12 +135,12 @@ const Apply = () => {
             </motion.div>
           </div>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       {/* Hero */}
       <section className="pt-32 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
@@ -267,9 +232,11 @@ const Apply = () => {
                       <Input
                         id="name"
                         name="name"
+                        autoComplete="name"
+                        maxLength={120}
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder=""
+                        placeholder="Your full name"
                         required
                         className="bg-card border-border"
                       />
@@ -285,9 +252,11 @@ const Apply = () => {
                         id="email"
                         name="email"
                         type="email"
+                        autoComplete="email"
+                        maxLength={254}
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder=""
+                        placeholder="you@example.com"
                         required
                         className="bg-card border-border"
                       />
@@ -303,9 +272,11 @@ const Apply = () => {
                         id="phone"
                         name="phone"
                         type="tel"
+                        autoComplete="tel"
+                        maxLength={40}
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder=""
+                        placeholder="+880 1XXX-XXXXXX"
                         required
                         className="bg-card border-border"
                       />
@@ -321,9 +292,10 @@ const Apply = () => {
                         id="linkedin"
                         name="linkedin"
                         type="url"
+                        maxLength={2000}
                         value={formData.linkedin}
                         onChange={handleChange}
-                        placeholder=""
+                        placeholder="https://linkedin.com/in/your-name"
                         className="bg-card border-border"
                       />
                     </div>
@@ -346,80 +318,56 @@ const Apply = () => {
                     <Input
                       id="position"
                       name="position"
+                      maxLength={200}
                       value={formData.position}
                       onChange={handleChange}
-                      placeholder=""
+                      placeholder="e.g. Senior Full-Stack Developer"
                       required
                       className="bg-card border-border"
                     />
                   </div>
                 </div>
 
-                {/* CV Upload */}
+                {/* CV link */}
                 <div>
                   <h2 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
                     <FileText size={20} />
                     Resume / CV *
                   </h2>
-
-                  {!cvFile ? (
-                    <motion.label
-                      htmlFor="cv-upload"
-                      className="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-border rounded-2xl cursor-pointer bg-card/50 hover:bg-card hover:border-foreground/30 transition-all duration-300"
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.99 }}
-                    >
-                      <Upload className="h-10 w-10 text-foreground/40 mb-3" />
-                      <span className="text-foreground/70 font-medium mb-1">
-                        Click to upload your CV
-                      </span>
-                      <span className="text-foreground/40 text-sm">
-                        PDF, DOC, or DOCX (max 5MB)
-                      </span>
-                      <input
-                        id="cv-upload"
-                        ref={fileInputRef}
-                        type="file"
-                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                        onChange={handleFileChange}
-                        className="hidden"
-                      />
-                    </motion.label>
-                  ) : (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center justify-between p-4 bg-card border border-border rounded-xl"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-lg bg-foreground/10 flex items-center justify-center">
-                          <FileText className="h-6 w-6 text-foreground" />
-                        </div>
-                        <div>
-                          <p className="font-medium text-sm">{cvFile.name}</p>
-                          <p className="text-foreground/50 text-xs">
-                            {(cvFile.size / 1024 / 1024).toFixed(2)} MB
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={removeFile}
-                        className="p-2 hover:bg-foreground/10 rounded-lg transition-colors"
-                        aria-label="Remove file"
-                      >
-                        <X className="h-5 w-5 text-foreground/60" />
-                      </button>
-                    </motion.div>
-                  )}
-
-                  {fileError && (
+                  <label
+                    htmlFor="resumeUrl"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    Link to your CV *
+                  </label>
+                  <div className="relative">
+                    <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/40" />
+                    <Input
+                      id="resumeUrl"
+                      name="resumeUrl"
+                      type="url"
+                      inputMode="url"
+                      value={formData.resumeUrl}
+                      onChange={handleChange}
+                      placeholder="https://drive.google.com/…"
+                      maxLength={2000}
+                      required
+                      className="bg-card border-border pl-9"
+                    />
+                  </div>
+                  <p className="text-foreground/40 text-sm mt-2">
+                    Upload your CV (PDF or Word) to Google Drive, Dropbox or
+                    OneDrive, set sharing to “anyone with the link can view”,
+                    and paste the link here.
+                  </p>
+                  {resumeError && (
                     <motion.p
                       initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="text-red-500 text-sm mt-2"
+                      role="alert"
                     >
-                      {fileError}
+                      {resumeError}
                     </motion.p>
                   )}
                 </div>
@@ -437,9 +385,21 @@ const Apply = () => {
                     onChange={handleChange}
                     placeholder="Tell us why you'd be a great fit for this role... (optional)"
                     rows={6}
+                    maxLength={5000}
                     className="bg-card border-border"
                   />
                 </div>
+
+                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                </div>
+
+                {formError && (
+                  <p className="text-red-500 text-sm" role="alert">
+                    {formError}
+                  </p>
+                )}
 
                 {/* Submit Button */}
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
@@ -585,7 +545,7 @@ const Apply = () => {
 
       {/* Logo Motto */}
       <LogoMottoSection />
-    </Layout>
+    </>
   );
 };
 

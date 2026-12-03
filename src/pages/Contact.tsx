@@ -1,4 +1,3 @@
-import Layout from "@/components/layout/Layout";
 import { useState } from "react";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,46 +7,69 @@ import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { sendEmailViaBackendAPI, IContactMessagePayload } from "@/lib/integrations/email";
+import { submitContactMessage } from "@/lib/submissions";
+import { isValidEmail } from "@/lib/validators";
 
 const offices = [
-  { city: "Dhaka", country: "Bangladesh", address: "98, Sukrabad, Dhanmondi Dhaka 1207", phone: "+880 1621-007192", email: "slythz@outlook.com" },
+  { city: "Dhaka", country: "Bangladesh", address: "98, Sukrabad, Dhanmondi Dhaka 1207", phone: "+880 1405-314238", email: "slythz@outlook.com" },
   { city: "Darwin", country: "Australia", address: "Rapid Creek, Northern Territory 0810", phone: "+61 456 733 897", email: "au@slythz.com" },
-  { city: "New York", country: "USA", address: "350 Fifth Avenue, Suite 4800", phone: "+1 (212) 555-0123", email: "usa@slythz.com" },
 ];
+
+const SERVICE_LABELS: Record<string, string> = {
+  "ai-ml": "AI & Machine Learning",
+  web: "Web Development",
+  mobile: "Mobile Development",
+  cloud: "Cloud Solutions",
+  analytics: "Data Analytics",
+  security: "Cybersecurity",
+  rnd: "R&D Solutions",
+  quantum: "Quantum Technology",
+  other: "Other",
+};
 
 const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({ name: "", email: "", company: "", phone: "", service: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", company: "", phone: "", service: "", message: "", website: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot: real visitors never see or fill this field.
+    if (formData.website) {
+      toast({ title: "Message Sent! ✓", description: "We'll get back to you within 24 hours." });
+      return;
+    }
+
+    if (!isValidEmail(formData.email)) {
+      toast({ title: "Check your email", description: "Please enter a valid email address.", variant: "destructive" });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const payload: IContactMessagePayload = {
+      const serviceLabel = SERVICE_LABELS[formData.service];
+      await submitContactMessage({
         fullName: formData.name,
         email: formData.email,
         phone: formData.phone || undefined,
         company: formData.company || undefined,
-        subject: formData.service 
-          ? `Service Inquiry: ${formData.service}` 
+        subject: serviceLabel
+          ? `Service Inquiry: ${serviceLabel}`
           : (formData.company ? `Inquiry from ${formData.company}` : "New Contact Form Message"),
         message: formData.message,
-      };
-
-      const result = await sendEmailViaBackendAPI('/api/v1/contact', payload);
-      
-      if (!result.success) {
-        throw new Error(result.error);
-      }
+      });
 
       toast({ title: "Message Sent! ✓", description: "We'll get back to you within 24 hours." });
-      setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
+      setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "", website: "" });
     } catch (error) {
       console.error("Contact form error:", error);
-      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
+      toast({
+        title: "Message not sent",
+        description: "Something went wrong. Please try again, or email us at slythz@outlook.com.",
+        variant: "destructive",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -58,7 +80,7 @@ const Contact = () => {
   };
 
   return (
-    <Layout>
+    <>
       {/* Hero */}
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
@@ -96,21 +118,21 @@ const Contact = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">Full Name *</label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="" required className="bg-card border-border" />
+                    <Input id="name" name="name" autoComplete="name" maxLength={120} value={formData.name} onChange={handleChange} placeholder="Your full name" required className="bg-card border-border" />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-2">Email Address *</label>
-                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="" required className="bg-card border-border" />
+                    <Input id="email" name="email" type="email" autoComplete="email" maxLength={254} value={formData.email} onChange={handleChange} placeholder="you@company.com" required className="bg-card border-border" />
                   </div>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="company" className="block text-sm font-medium mb-2">Company Name</label>
-                    <Input id="company" name="company" value={formData.company} onChange={handleChange} placeholder="" className="bg-card border-border" />
+                    <Input id="company" name="company" autoComplete="organization" maxLength={160} value={formData.company} onChange={handleChange} placeholder="Your company (optional)" className="bg-card border-border" />
                   </div>
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium mb-2">Phone Number</label>
-                    <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="" className="bg-card border-border" />
+                    <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={formData.phone} onChange={handleChange} placeholder="+880 1XXX-XXXXXX (optional)" className="bg-card border-border" />
                   </div>
                 </div>
                 <div>
@@ -130,7 +152,11 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium mb-2">Your Message *</label>
-                  <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us about your project..." rows={6} required className="bg-card border-border" />
+                  <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us about your project..." rows={6} maxLength={5000} required className="bg-card border-border" />
+                </div>
+                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
                 </div>
                 <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
                   <Button type="submit" className="btn-hero w-full" disabled={isSubmitting}>
@@ -190,7 +216,7 @@ const Contact = () => {
 
       {/* Logo Motto */}
       <LogoMottoSection />
-    </Layout>
+    </>
   );
 };
 

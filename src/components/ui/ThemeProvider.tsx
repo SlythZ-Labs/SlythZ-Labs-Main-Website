@@ -13,19 +13,25 @@ export const useTheme = () => useContext(ThemeContext);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("slythz-theme") as Theme;
-      if (stored) return stored;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (typeof window === "undefined") return "light";
+    try {
+      const stored = localStorage.getItem("slythz-theme");
+      if (stored === "light" || stored === "dark") return stored;
+    } catch {
+      /* storage blocked (private mode, strict privacy settings) */
     }
-    return "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("slythz-theme", theme);
+    try {
+      localStorage.setItem("slythz-theme", theme);
+    } catch {
+      /* storage blocked: the theme just won't persist */
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));

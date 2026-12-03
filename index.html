@@ -4,6 +4,27 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <!-- Apply the saved/preferred theme before first paint (prevents a light flash for dark-mode users) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("slythz-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
@@ -22,7 +43,9 @@
   <meta property="og:title" content="SLYTHZ LABS | Know and Visualize the Future" />
   <meta property="og:description"
     content="Transform your business with cutting-edge technology solutions. AI, Machine Learning, Cloud, Web & Mobile Development." />
-  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image" content="https://slythz.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
@@ -30,7 +53,7 @@
   <meta property="twitter:title" content="SlythZ Labs | Know and Visualize the Future" />
   <meta property="twitter:description"
     content="Transform your business with cutting-edge technology solutions. AI, Machine Learning, Cloud, Web & Mobile Development." />
-  <meta property="twitter:image" content="/og-image.png" />
+  <meta property="twitter:image" content="https://slythz.com/og-image.png" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://slythz.com/" />

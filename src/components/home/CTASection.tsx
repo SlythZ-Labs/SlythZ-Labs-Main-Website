@@ -20,6 +20,13 @@ const companies = [
   { name: "Nexora Labs", logo: nexoraLogo },
 ];
 
+/**
+ * Public URL of the company profile PDF (e.g. put the file in /public and use
+ * "/slythz-company-profile.pdf"). While empty, the "Download Company Profile"
+ * button is hidden instead of linking nowhere.
+ */
+const COMPANY_PROFILE_URL = "";
+
 const CTASection = () => {
   return (
     <section className="py-24 relative overflow-hidden">
@@ -67,14 +74,16 @@ const CTASection = () => {
                   </Link>
                 </Button>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button asChild variant="outline" className="btn-hero-outline">
-                  <a href="#" download>
-                    <Download className="mr-2 h-5 w-5" />
-                    Download Company Profile
-                  </a>
-                </Button>
-              </motion.div>
+              {COMPANY_PROFILE_URL && (
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                  <Button asChild variant="outline" className="btn-hero-outline">
+                    <a href={COMPANY_PROFILE_URL} download>
+                      <Download className="mr-2 h-5 w-5" />
+                      Download Company Profile
+                    </a>
+                  </Button>
+                </motion.div>
+              )}
             </motion.div>
 
           </div>

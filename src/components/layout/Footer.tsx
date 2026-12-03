@@ -1,13 +1,51 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Twitter, Github, Facebook, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { useThemedLogo } from "@/hooks/useThemedLogo";
+import { isValidEmail } from "@/lib/validators";
 
 const Footer = () => {
   const logo = useThemedLogo();
   const currentYear = new Date().getFullYear();
+
+  const [newsEmail, setNewsEmail] = useState("");
+  const [newsWebsite, setNewsWebsite] = useState(""); // honeypot
+  const [newsState, setNewsState] = useState<"idle" | "sending" | "done" | "already" | "error" | "invalid">("idle");
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newsWebsite) {
+      setNewsState("done");
+      return;
+    }
+    if (!isValidEmail(newsEmail)) {
+      setNewsState("invalid");
+      return;
+    }
+    setNewsState("sending");
+    try {
+      // Loaded on demand so Firebase is not part of the initial page load.
+      const { subscribeToNewsletter } = await import("@/lib/submissions");
+      const result = await subscribeToNewsletter(newsEmail);
+      setNewsState(result === "already" ? "already" : "done");
+      setNewsEmail("");
+    } catch (err) {
+      console.error("Newsletter error:", err);
+      setNewsState("error");
+    }
+  };
+
+  const newsMessage: Record<typeof newsState, string> = {
+    idle: "",
+    sending: "",
+    invalid: "Please enter a valid email address.",
+    error: "Couldn't subscribe right now. Please try again later.",
+    done: "Thanks! You're subscribed.",
+    already: "You're already subscribed. Thanks!",
+  };
 
   const services = [
     { name: "AI & Machine Learning", path: "/services#ai-ml" },
@@ -55,19 +93,43 @@ const Footer = () => {
                 Subscribe to get the latest insights on technology and innovation.
               </p>
             </div>
-            <div className="flex w-full md:w-auto gap-3">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                className="bg-background border-border w-full md:w-72"
-              />
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button className="btn-hero whitespace-nowrap">
-                  Subscribe
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </motion.div>
-            </div>
+            <form onSubmit={handleSubscribe} noValidate className="w-full md:w-auto">
+              <div className="flex w-full md:w-auto gap-3">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <Input
+                  id="newsletter-email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  value={newsEmail}
+                  onChange={(e) => {
+                    setNewsEmail(e.target.value);
+                    if (newsState !== "sending") setNewsState("idle");
+                  }}
+                  placeholder="Enter your email"
+                  className="bg-background border-border w-full md:w-72"
+                />
+                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" value={newsWebsite} onChange={(e) => setNewsWebsite(e.target.value)} />
+                </div>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                  <Button type="submit" disabled={newsState === "sending"} className="btn-hero whitespace-nowrap">
+                    {newsState === "sending" ? "Subscribing…" : "Subscribe"}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </motion.div>
+              </div>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`text-sm mt-2 min-h-[1.25rem] ${newsState === "error" || newsState === "invalid" ? "text-red-500" : "text-muted-foreground"}`}
+              >
+                {newsMessage[newsState]}
+              </p>
+            </form>
           </motion.div>
         </div>
       </div>

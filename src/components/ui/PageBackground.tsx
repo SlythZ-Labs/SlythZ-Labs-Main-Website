@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useMemo } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -33,7 +33,18 @@ const generateParticles = (count: number) => {
 
 const PageBackground = () => {
   const { isMobile, isTablet } = useIsMobile();
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+  // Pointer position lives in motion values (not React state) so moving the
+  // mouse never re-renders the 40 animated particles.
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(50);
+  const fastX = useSpring(mouseX, { stiffness: 40, damping: 30, mass: 1 });
+  const fastY = useSpring(mouseY, { stiffness: 40, damping: 30, mass: 1 });
+  const slowX = useSpring(mouseX, { stiffness: 20, damping: 40, mass: 2 });
+  const slowY = useSpring(mouseY, { stiffness: 20, damping: 40, mass: 2 });
+  const orbAx = useTransform(fastX, (v) => `calc(${v}vw - 50%)`);
+  const orbAy = useTransform(fastY, (v) => `calc(${v}vh - 50%)`);
+  const orbBx = useTransform(slowX, (v) => `calc(${100 - v}vw - 50%)`);
+  const orbBy = useTransform(slowY, (v) => `calc(${100 - v}vh - 50%)`);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const particleCount = isMobile ? 0 : isTablet ? 12 : 40;
@@ -49,12 +60,13 @@ const PageBackground = () => {
     const handleMouseMove = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth) * 100;
       const y = (e.clientY / window.innerHeight) * 100;
-      setMousePos({ x, y });
+      mouseX.set(x);
+      mouseY.set(y);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [isMobile, isTablet]);
+  }, [isMobile, isTablet, mouseX, mouseY]);
 
   if (isMobile) {
     return (
@@ -92,18 +104,20 @@ const PageBackground = () => {
           style={{
             width: orbSizeA, height: orbSizeA,
             background: "radial-gradient(circle, hsl(343 85% 50% / 0.15) 0%, hsl(0 0% 80% / 0.8) 40%, transparent 70%)",
+          
+            ...(isTablet ? {} : { x: orbAx, y: orbAy }),
           }}
-          animate={isTablet ? {} : { x: `calc(${mousePos.x}vw - 50%)`, y: `calc(${mousePos.y}vh - 50%)` }}
-          transition={{ type: "spring", stiffness: 40, damping: 30, mass: 1 }}
+          
         />
         <motion.div
           className="absolute rounded-full dark:hidden"
           style={{
             width: orbSizeB, height: orbSizeB,
             background: "radial-gradient(circle, hsl(0 0% 70% / 0.8) 0%, transparent 70%)",
+          
+            ...(isTablet ? {} : { x: orbBx, y: orbBy }),
           }}
-          animate={isTablet ? {} : { x: `calc(${100 - mousePos.x}vw - 50%)`, y: `calc(${100 - mousePos.y}vh - 50%)` }}
-          transition={{ type: "spring", stiffness: 20, damping: 40, mass: 2 }}
+          
         />
 
         {/* Dark Mode Orbs */}
@@ -112,18 +126,20 @@ const PageBackground = () => {
           style={{
             width: orbSizeA, height: orbSizeA,
             background: "radial-gradient(circle, hsl(343 85% 50% / 0.25) 0%, hsl(240 10% 20% / 0.8) 40%, transparent 70%)",
+          
+            ...(isTablet ? {} : { x: orbAx, y: orbAy }),
           }}
-          animate={isTablet ? {} : { x: `calc(${mousePos.x}vw - 50%)`, y: `calc(${mousePos.y}vh - 50%)` }}
-          transition={{ type: "spring", stiffness: 40, damping: 30, mass: 1 }}
+          
         />
         <motion.div
           className="absolute rounded-full hidden dark:block"
           style={{
             width: orbSizeB, height: orbSizeB,
             background: "radial-gradient(circle, hsl(240 15% 15% / 0.9) 0%, transparent 70%)",
+          
+            ...(isTablet ? {} : { x: orbBx, y: orbBy }),
           }}
-          animate={isTablet ? {} : { x: `calc(${100 - mousePos.x}vw - 50%)`, y: `calc(${100 - mousePos.y}vh - 50%)` }}
-          transition={{ type: "spring", stiffness: 20, damping: 40, mass: 2 }}
+          
         />
       </div>
 

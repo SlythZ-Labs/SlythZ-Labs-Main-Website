@@ -1,17 +1,25 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { useLocation, useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { isAdminEmail } from "@/lib/admin";
+import { useNoIndex } from "@/hooks/useNoIndex";
 import { motion } from "framer-motion";
 import { Lock, Mail, ArrowRight, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const AdminLogin = () => {
+  useNoIndex();
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    (location.state as { denied?: boolean } | null)?.denied
+      ? "This account is not authorised to use the admin panel."
+      : "",
+  );
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -19,11 +27,29 @@ const AdminLogin = () => {
     setError("");
     setLoading(true);
 
+    if (!auth) {
+      setError("Sign-in is unavailable: Firebase is not configured for this build.");
+      setLoading(false);
+      return;
+    }
+
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      if (!isAdminEmail(cred.user.email)) {
+        await signOut(auth);
+        setError("This account is not authorised to use the admin panel.");
+        return;
+      }
       navigate("/admin");
-    } catch {
-      setError("Invalid email or password. Please try again.");
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === "auth/too-many-requests") {
+        setError("Too many attempts. Please wait a few minutes and try again.");
+      } else if (code === "auth/network-request-failed") {
+        setError("Network error. Check your connection and try again.");
+      } else {
+        setError("Invalid email or password. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -81,6 +107,7 @@ const AdminLogin = () => {
 
           {error && (
             <motion.div
+              role="alert"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               className="mb-6 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center"
@@ -101,6 +128,7 @@ const AdminLogin = () => {
               <Input
                 id="admin-email"
                 type="email"
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@slythz.com"
@@ -119,6 +147,7 @@ const AdminLogin = () => {
               <Input
                 id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"

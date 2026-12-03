@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useThemedLogo } from "@/hooks/useThemedLogo";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { isAdminEmail } from "@/lib/admin";
+import { useNoIndex } from "@/hooks/useNoIndex";
+import Inbox, { type InboxKind } from "@/components/admin/Inbox";
 import {
   getJobs,
   addJob,
@@ -26,6 +29,7 @@ import {
   Loader2,
   AlertTriangle,
   FileText,
+  Inbox as InboxIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,7 +47,17 @@ const emptyForm: JobFormData = {
 };
 
 /* ─── component ─── */
+type Tab = "jobs" | InboxKind;
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "jobs", label: "Jobs" },
+  { id: "contactMessages", label: "Messages" },
+  { id: "applications", label: "Applications" },
+  { id: "subscribers", label: "Subscribers" },
+];
+
 const Admin = () => {
+  useNoIndex();
   const logo = useThemedLogo();
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
@@ -57,6 +71,10 @@ const Admin = () => {
   const [editingJob, setEditingJob] = useState<Job | null>(null);
   const [form, setForm] = useState<JobFormData>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [listError, setListError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [tab, setTab] = useState<Tab>("jobs");
 
   // delete confirmation
   const [deletingJob, setDeletingJob] = useState<Job | null>(null);
@@ -64,7 +82,18 @@ const Admin = () => {
 
   /* auth guard */
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
+    if (!auth) {
+      navigate("/admin/login", { replace: true });
+      return;
+    }
+    const unsub = onAuthStateChanged(auth, async (u) => {
+      // Signed in but not on the admin allowlist: sign out and send back to
+      // the login page. (Firestore rules enforce the same list server-side.)
+      if (u && !isAdminEmail(u.email)) {
+        await signOut(auth);
+        navigate("/admin/login", { replace: true, state: { denied: true } });
+        return;
+      }
       setUser(u);
       setAuthChecked(true);
       if (!u) navigate("/admin/login", { replace: true });
@@ -75,10 +104,12 @@ const Admin = () => {
   /* fetch jobs */
   const fetchJobs = useCallback(async () => {
     setLoading(true);
+    setListError("");
     try {
       setJobs(await getJobs());
     } catch (err) {
       console.error("Failed to fetch jobs:", err);
+      setListError("Could not load job postings. Please refresh and try again.");
     } finally {
       setLoading(false);
     }
@@ -90,17 +121,19 @@ const Admin = () => {
 
   /* handlers */
   const handleSignOut = async () => {
-    await signOut(auth);
+    if (auth) await signOut(auth);
     navigate("/admin/login", { replace: true });
   };
 
   const openAddModal = () => {
+    setFormError("");
     setEditingJob(null);
     setForm(emptyForm);
     setShowModal(true);
   };
 
   const openEditModal = (job: Job) => {
+    setFormError("");
     setEditingJob(job);
     setForm({
       title: job.title,
@@ -115,14 +148,19 @@ const Admin = () => {
   };
 
   const closeModal = () => {
+    if (saving) return;
+    setFormError("");
     setShowModal(false);
     setEditingJob(null);
     setForm(emptyForm);
   };
 
   const handleSave = async () => {
-    if (!form.title.trim() || !form.department.trim() || !form.location.trim())
+    if (!form.title.trim() || !form.department.trim() || !form.location.trim()) {
+      setFormError("Job title, department and location are required.");
       return;
+    }
+    setFormError("");
     setSaving(true);
     try {
       if (editingJob) {
@@ -130,10 +168,19 @@ const Admin = () => {
       } else {
         await addJob(form);
       }
+      setSaving(false);
       await fetchJobs();
-      closeModal();
+      setShowModal(false);
+      setEditingJob(null);
+      setForm(emptyForm);
     } catch (err) {
       console.error("Save failed:", err);
+      const code = (err as { code?: string })?.code;
+      setFormError(
+        code === "permission-denied"
+          ? "Permission denied. Your account is not allowed to edit jobs (check the Firestore rules and admin allowlist)."
+          : "Could not save the position. Please check your connection and try again.",
+      );
     } finally {
       setSaving(false);
     }
@@ -142,16 +189,39 @@ const Admin = () => {
   const handleDelete = async () => {
     if (!deletingJob) return;
     setDeleting(true);
+    setDeleteError("");
     try {
       await deleteJob(deletingJob.id);
       await fetchJobs();
       setDeletingJob(null);
     } catch (err) {
       console.error("Delete failed:", err);
+      setDeleteError("Could not delete this position. Please try again.");
     } finally {
       setDeleting(false);
     }
   };
+
+  /* Escape closes whichever modal is open */
+  useEffect(() => {
+    if (!showModal && !deletingJob) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (deletingJob) {
+        if (!deleting) {
+          setDeleteError("");
+          setDeletingJob(null);
+        }
+      } else if (!saving) {
+        setFormError("");
+        setShowModal(false);
+        setEditingJob(null);
+        setForm(emptyForm);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showModal, deletingJob, deleting, saving]);
 
   /* guard render */
   if (!authChecked) {
@@ -202,6 +272,33 @@ const Admin = () => {
 
       {/* ─── Main ─── */}
       <main className="container mx-auto px-6 py-10 relative z-10">
+        {/* Tabs */}
+        <nav
+          aria-label="Admin sections"
+          className="flex flex-wrap gap-2 mb-8 border-b border-border/50 pb-4"
+        >
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              aria-current={tab === t.id ? "page" : undefined}
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-2 ${
+                tab === t.id
+                  ? "bg-foreground text-background"
+                  : "text-foreground/60 hover:bg-foreground/10"
+              }`}
+            >
+              {t.id === "jobs" ? <Briefcase className="w-4 h-4" /> : <InboxIcon className="w-4 h-4" />}
+              {t.label}
+            </button>
+          ))}
+        </nav>
+
+        {tab !== "jobs" ? (
+          <Inbox key={tab} kind={tab} />
+        ) : (
+        <>
         {/* Title bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
@@ -228,8 +325,14 @@ const Admin = () => {
           </div>
         )}
 
+        {listError && (
+          <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 text-sm px-4 py-3">
+            {listError}
+          </p>
+        )}
+
         {/* Empty state */}
-        {!loading && jobs.length === 0 && (
+        {!loading && !listError && jobs.length === 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -298,6 +401,7 @@ const Admin = () => {
                       variant="outline"
                       size="icon"
                       onClick={() => openEditModal(job)}
+                      aria-label={`Edit ${job.title}`}
                       className="border-foreground/15 hover:bg-foreground hover:text-background h-9 w-9"
                     >
                       <Pencil className="w-4 h-4" />
@@ -310,7 +414,10 @@ const Admin = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={() => setDeletingJob(job)}
+                      onClick={() => {
+                      setDeleteError("");
+                      setDeletingJob(job);
+                    }}
                       className="border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white hover:border-red-500 h-9 w-9"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -321,6 +428,8 @@ const Admin = () => {
             ))}
           </AnimatePresence>
         </div>
+        </>
+        )}
       </main>
 
       {/* ─── Add / Edit Modal ─── */}
@@ -347,6 +456,9 @@ const Admin = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 40, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={editingJob ? "Edit position" : "Add position"}
               className="relative z-10 w-full max-w-lg bg-background border border-border/60 rounded-2xl shadow-2xl"
             >
               {/* modal header */}
@@ -357,6 +469,7 @@ const Admin = () => {
                 </h3>
                 <button
                   onClick={closeModal}
+                  aria-label="Close"
                   className="p-2 hover:bg-foreground/10 rounded-xl transition-colors"
                 >
                   <X className="w-5 h-5" />
@@ -475,6 +588,12 @@ const Admin = () => {
                 </div>
               </div>
 
+              {formError && (
+                <p role="alert" className="mx-6 mb-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 text-sm px-4 py-3">
+                  {formError}
+                </p>
+              )}
+
               {/* modal footer */}
               <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-border/40">
                 <Button
@@ -490,12 +609,7 @@ const Admin = () => {
                 >
                   <Button
                     onClick={handleSave}
-                    disabled={
-                      saving ||
-                      !form.title.trim() ||
-                      !form.department.trim() ||
-                      !form.location.trim()
-                    }
+                    disabled={saving}
                     className="btn-hero"
                   >
                     {saving ? (
@@ -523,7 +637,12 @@ const Admin = () => {
           >
             <motion.div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => !deleting && setDeletingJob(null)}
+              onClick={() => {
+                if (!deleting) {
+                  setDeleteError("");
+                  setDeletingJob(null);
+                }
+              }}
             />
 
             <motion.div
@@ -531,6 +650,9 @@ const Admin = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
+              role="alertdialog"
+              aria-modal="true"
+              aria-label="Delete position"
               className="relative z-10 w-full max-w-sm bg-background border border-border/60 rounded-2xl shadow-2xl p-6 text-center"
             >
               <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-red-500/10 flex items-center justify-center">
@@ -546,10 +668,18 @@ const Admin = () => {
                 </span>
                 ? This action cannot be undone.
               </p>
+              {deleteError && (
+                <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 text-sm px-4 py-3">
+                  {deleteError}
+                </p>
+              )}
               <div className="flex items-center justify-center gap-3">
                 <Button
                   variant="outline"
-                  onClick={() => setDeletingJob(null)}
+                  onClick={() => {
+                    setDeleteError("");
+                    setDeletingJob(null);
+                  }}
                   disabled={deleting}
                   className="border-foreground/20"
                 >

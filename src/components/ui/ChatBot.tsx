@@ -158,7 +158,7 @@ const ChatBot = () => {
         sessionId: Math.random().toString(36).substring(2, 10),
         timestamp: new Date().toISOString(),
         conversationHistory: messages.map(m => ({
-          role: m.role,
+          role: m.role === 'bot' ? 'assistant' : 'user',
           text: m.text
         }))
       };

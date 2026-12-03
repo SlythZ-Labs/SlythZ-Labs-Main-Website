@@ -1,6 +1,5 @@
-import Layout from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Briefcase, MapPin, Clock, ArrowRight, Rocket, Heart, Zap, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -24,16 +23,26 @@ const perks = [
 const Careers = () => {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
+  const loadJobs = useCallback(() => {
+    setLoading(true);
+    setLoadError(false);
     getJobs()
       .then(setJobs)
-      .catch((err) => console.error("Failed to load jobs:", err))
+      .catch((err) => {
+        console.error("Failed to load jobs:", err);
+        setLoadError(true);
+      })
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    loadJobs();
+  }, [loadJobs]);
+
   return (
-    <Layout>
+    <>
       {/* Hero */}
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
@@ -148,8 +157,19 @@ const Careers = () => {
                 </motion.div>
               ))}
 
+            {/* Load error */}
+            {!loading && loadError && (
+              <div role="alert" className="text-center py-16">
+                <h3 className="font-display text-xl font-bold mb-2">We couldn&apos;t load the openings</h3>
+                <p className="text-foreground/50 mb-6">Please check your connection and try again.</p>
+                <Button onClick={loadJobs} variant="outline" className="btn-hero-outline">
+                  Try again
+                </Button>
+              </div>
+            )}
+
             {/* Empty state */}
-            {!loading && jobs.length === 0 && (
+            {!loading && !loadError && jobs.length === 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -260,7 +280,7 @@ const Careers = () => {
           </AnimatedSection>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

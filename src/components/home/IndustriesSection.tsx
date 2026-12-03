@@ -4,12 +4,12 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import { motion } from "framer-motion";
 
 const industries = [
-  { icon: Building2, title: "Fintech", description: "Secure payment systems, digital wallets, and blockchain solutions." },
-  { icon: ShoppingCart, title: "E-commerce", description: "Omnichannel platforms and inventory management systems." },
-  { icon: Stethoscope, title: "Healthcare", description: "HIPAA-compliant portals and telehealth solutions." },
-  { icon: GraduationCap, title: "EdTech", description: "Learning management systems and interactive platforms." },
-  { icon: Radio, title: "Telecom", description: "Scalable applications for millions of users." },
-  { icon: Rocket, title: "Startups", description: "MVP development and rapid scaling strategies." },
+  { icon: Building2, id: "fintech", title: "Fintech", description: "Secure payment systems, digital wallets, and blockchain solutions." },
+  { icon: ShoppingCart, id: "ecommerce", title: "E-commerce", description: "Omnichannel platforms and inventory management systems." },
+  { icon: Stethoscope, id: "healthcare", title: "Healthcare", description: "HIPAA-compliant portals and telehealth solutions." },
+  { icon: GraduationCap, id: "edtech", title: "EdTech", description: "Learning management systems and interactive platforms." },
+  { icon: Radio, id: "telecom", title: "Telecom", description: "Scalable applications for millions of users." },
+  { icon: Rocket, id: "startups", title: "Startups", description: "MVP development and rapid scaling strategies." },
 ];
 
 const IndustriesSection = () => {
@@ -54,7 +54,7 @@ const IndustriesSection = () => {
               whileHover={{ y: -10, scale: 1.05 }}
             >
               <Link
-                to={`/industries#${industry.title.toLowerCase()}`}
+                to={`/industries#${industry.id}`}
                 className="group p-6 bg-background rounded-2xl border border-border hover:border-foreground/20 transition-all duration-300 text-center block"
               >
                 <motion.div

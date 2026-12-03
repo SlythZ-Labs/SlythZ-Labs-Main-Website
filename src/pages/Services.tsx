@@ -1,4 +1,3 @@
-import Layout from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import {
   Brain, Globe, Smartphone, Cloud, BarChart3, Shield, Database, Cpu, ArrowRight, CheckCircle2, Microscope, Atom,
@@ -23,7 +22,7 @@ const services = [
 
 const Services = () => {
   return (
-    <Layout>
+    <>
       {/* Hero Section */}
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
@@ -147,7 +146,7 @@ const Services = () => {
           </AnimatedSection>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

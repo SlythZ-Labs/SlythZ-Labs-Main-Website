@@ -43,4 +43,8 @@ try {
   console.error("Failed to initialize Firebase:", error);
 }
 
-export { db, auth, analytics, app };
+/** True when Firebase initialised and Firestore + Auth are usable. */
+export const isFirebaseReady = Boolean(app && db && auth);
+
+export { db, auth, analytics, app };
+

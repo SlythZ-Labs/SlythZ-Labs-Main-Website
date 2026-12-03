@@ -1,21 +1,33 @@
-import { Component, ErrorInfo, ReactNode } from "react";
+import { Component, ErrorInfo, ReactNode, Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
-import PageTransition from "@/components/ui/PageTransition";
+import Layout from "@/components/layout/Layout";
 import Index from "./pages/Index";
-import Services from "./pages/Services";
-import Industries from "./pages/Industries";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Careers from "./pages/Careers";
-import Apply from "./pages/Apply";
-import Admin from "./pages/Admin";
-import AdminLogin from "./pages/AdminLogin";
-import NotFound from "./pages/NotFound";
+
+// Every page except the home page is loaded on demand, which keeps the first
+// download small. Admin code is never downloaded by ordinary visitors.
+const Services = lazy(() => import("./pages/Services"));
+const Industries = lazy(() => import("./pages/Industries"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Careers = lazy(() => import("./pages/Careers"));
+const Apply = lazy(() => import("./pages/Apply"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const FullPageFallback = () => (
+  <div className="min-h-screen bg-background flex items-center justify-center" role="status" aria-label="Loading">
+    <Loader2 className="w-8 h-8 animate-spin text-foreground/40" />
+  </div>
+);
 
 /* ── Error Boundary ─────────────────────────────────────────────── */
 
@@ -80,20 +92,25 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
-            <PageTransition>
+            <Suspense fallback={<FullPageFallback />}>
               <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/industries" element={<Industries />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/careers" element={<Careers />} />
-                <Route path="/apply" element={<Apply />} />
+                {/* Public site: one persistent shell (header, footer, chatbot) */}
+                <Route element={<Layout />}>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route path="/industries" element={<Industries />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/careers" element={<Careers />} />
+                  <Route path="/apply" element={<Apply />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/terms" element={<Terms />} />
+                </Route>
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin" element={<Admin />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
-            </PageTransition>
+            </Suspense>
           </BrowserRouter>
         </TooltipProvider>
       </ThemeProvider>
