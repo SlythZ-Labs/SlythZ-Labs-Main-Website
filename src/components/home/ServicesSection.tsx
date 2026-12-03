@@ -1,20 +1,15 @@
 import { Link } from "react-router-dom";
-import {
-  Brain, Globe, Smartphone, Cloud, BarChart3, Shield, ArrowRight, Microscope, Atom,
-} from "lucide-react";
+import { Brain, Bot, BarChart3, Plug, Code2, ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import TiltCard from "@/components/ui/TiltCard";
 import { motion, type Variants } from "framer-motion";
 
 const services = [
-  { icon: Brain, title: "AI & Machine Learning", description: "Leverage intelligent automation, predictive analytics, and custom AI models to transform your business operations.", link: "/services#ai-ml" },
-  { icon: Globe, title: "Web Development", description: "Build scalable, high-performance web applications with modern frameworks and cutting-edge technologies.", link: "/services#web-dev" },
-  { icon: Smartphone, title: "Mobile Development", description: "Create native and cross-platform mobile experiences that engage users and drive business growth.", link: "/services#mobile-dev" },
-  { icon: Cloud, title: "Cloud Solutions", description: "Migrate, optimize, and scale your infrastructure with AWS, Azure, and Google Cloud expertise.", link: "/services#cloud" },
-  { icon: BarChart3, title: "Data Analytics", description: "Turn raw data into actionable insights with advanced analytics, visualization, and business intelligence.", link: "/services#analytics" },
-  { icon: Shield, title: "Cybersecurity", description: "Protect your digital assets with comprehensive security audits, penetration testing, and compliance solutions.", link: "/services#security" },
-  { icon: Microscope, title: "R&D Solutions", description: "Accelerate innovation with our research & development partnerships, from concept validation to breakthrough prototyping.", link: "/services#rnd" },
-  { icon: Atom, title: "Quantum Technology", description: "Pioneer the next frontier with quantum computing, quantum-safe cryptography, and quantum simulation solutions.", link: "/services#quantum" },
+  { icon: Brain, title: "Custom AI Applications", description: "AI tools built around your workflow, so the repetitive work gets done in minutes instead of hours.", link: "/services#ai-ml" },
+  { icon: Bot, title: "AI Agents & Automation", description: "Agents that handle routine tasks end to end, cutting manual effort and the cost that comes with it.", link: "/services#ai-ml" },
+  { icon: BarChart3, title: "Data & Analytics", description: "Turn your data into clear answers and dashboards your team can act on right away.", link: "/services#analytics" },
+  { icon: Plug, title: "AI Integration", description: "Add AI to the software you already use, without rebuilding it from scratch.", link: "/services#ai-ml" },
+  { icon: Code2, title: "Software & Web Development", description: "Web apps and software services built to scale, from first version to production.", link: "/services#web-dev" },
 ];
 
 const cardVariants: Variants = {
@@ -51,16 +46,17 @@ const ServicesSection = () => {
             </motion.span>
             <h2 className="section-title">Our Core Services</h2>
             <p className="section-subtitle mx-auto">
-              End-to-end technology solutions designed to accelerate your digital
-              transformation journey.
+              AI applications and the software around them, built to cut your costs
+              and save your team time.
             </p>
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+        <div className="flex flex-wrap justify-center gap-5 sm:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
+              className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)]"
               custom={index}
               variants={cardVariants}
               initial="hidden"

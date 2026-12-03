@@ -4,21 +4,6 @@ import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { motion } from "framer-motion";
 
-import novatechLogo from "@/assets/logos/novatech.png";
-import arclineLogo from "@/assets/logos/arcline.png";
-import quantumleapLogo from "@/assets/logos/quantumleap.png";
-import brightpathLogo from "@/assets/logos/brightpath.png";
-import veloraLogo from "@/assets/logos/velora.png";
-import nexoraLogo from "@/assets/logos/nexora.png";
-
-const companies = [
-  { name: "NovaTech", logo: novatechLogo },
-  { name: "ArcLine Systems", logo: arclineLogo },
-  { name: "Quantum Leap Co.", logo: quantumleapLogo },
-  { name: "BrightPath AI", logo: brightpathLogo },
-  { name: "Velora Digital", logo: veloraLogo },
-  { name: "Nexora Labs", logo: nexoraLogo },
-];
 
 /**
  * Public URL of the company profile PDF (e.g. put the file in /public and use
