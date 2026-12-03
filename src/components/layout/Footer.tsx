@@ -152,8 +152,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-sm leading-relaxed">
-              Know and visualize the future. We transform businesses through
-              cutting-edge technology solutions that drive innovation and growth.
+              AI applications that cut costs and take the busywork off your team. Dhaka and Darwin.
             </p>
             <div className="flex gap-4">
               {[

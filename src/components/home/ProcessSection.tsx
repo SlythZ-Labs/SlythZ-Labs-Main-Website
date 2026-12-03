@@ -4,10 +4,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const steps = [
-  { number: "01", icon: Lightbulb, title: "Discovery & Strategy", description: "We start with a comprehensive audit of your needs, leveraging AI-powered insights to create a strategic blueprint for success." },
-  { number: "02", icon: Users, title: "Team Assembly", description: "We match you with the perfect hybrid team of experts, combining our talent with your vision for maximum impact." },
-  { number: "03", icon: Code2, title: "Agile Development", description: "Build with confidence using modern methodologies, automated testing, and continuous integration for quality at speed." },
-  { number: "04", icon: Rocket, title: "Launch & Scale", description: "Deploy with zero downtime, then scale effortlessly with ongoing support, monitoring, and optimization." },
+  { number: "01", icon: Lightbulb, title: "Find the busywork", description: "We look at the task that eats the most hours and agree what done looks like." },
+  { number: "02", icon: Code2, title: "Build a small version", description: "A working prototype on your real data, so you can judge it before we build more." },
+  { number: "03", icon: Users, title: "Test it on real work", description: "Your team uses it. We fix what breaks and tune what is slow." },
+  { number: "04", icon: Rocket, title: "Launch it", description: "We put it live and make sure your team knows how to use it." },
 ];
 
 const ProcessSection = () => {
@@ -34,12 +34,11 @@ const ProcessSection = () => {
               transition={{ duration: 0.8 }}
               className="text-muted-foreground font-semibold uppercase text-sm mb-4 block"
             >
-              Our Process
+              How It Works
             </motion.span>
-            <h2 className="section-title">How We Work</h2>
+            <h2 className="section-title">From busywork to working tool</h2>
             <p className="section-subtitle mx-auto">
-              A proven 4-step methodology that transforms ideas into
-              enterprise-grade solutions.
+              Four steps from the task that slows your team down to a tool that does it.
             </p>
           </div>
         </AnimatedSection>

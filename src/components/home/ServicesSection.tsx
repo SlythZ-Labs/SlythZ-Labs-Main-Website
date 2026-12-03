@@ -5,11 +5,11 @@ import TiltCard from "@/components/ui/TiltCard";
 import { motion, type Variants } from "framer-motion";
 
 const services = [
-  { icon: Brain, title: "Custom AI Applications", description: "AI tools built around your workflow, so the repetitive work gets done in minutes instead of hours.", link: "/services#ai-ml" },
-  { icon: Bot, title: "AI Agents & Automation", description: "Agents that handle routine tasks end to end, cutting manual effort and the cost that comes with it.", link: "/services#ai-ml" },
-  { icon: BarChart3, title: "Data & Analytics", description: "Turn your data into clear answers and dashboards your team can act on right away.", link: "/services#analytics" },
-  { icon: Plug, title: "AI Integration", description: "Add AI to the software you already use, without rebuilding it from scratch.", link: "/services#ai-ml" },
-  { icon: Code2, title: "Software & Web Development", description: "Web apps and software services built to scale, from first version to production.", link: "/services#web-dev" },
+  { icon: Brain, title: "Custom AI Applications", description: "A tool built for one job in your business, like sorting incoming invoices or drafting replies to customer emails.", link: "/services#ai-ml" },
+  { icon: Bot, title: "AI Agents & Automation", description: "Agents that read a request, check your systems and finish the task.", link: "/services#ai-ml" },
+  { icon: BarChart3, title: "Data & Analytics", description: "Dashboards that answer \"what is late, what is selling, what is costing us\" without someone rebuilding a spreadsheet every week.", link: "/services#analytics" },
+  { icon: Plug, title: "AI Integration", description: "Add AI to the software you already run, like your CRM, ERP or support inbox, without replacing it.", link: "/services#ai-ml" },
+  { icon: Code2, title: "Software & Web Development", description: "Web apps, internal tools and APIs, built by the same team that builds the AI.", link: "/services#web-dev" },
 ];
 
 const cardVariants: Variants = {
@@ -42,9 +42,9 @@ const ServicesSection = () => {
               transition={{ duration: 0.8 }}
               className="text-muted-foreground font-semibold uppercase text-sm mb-4 block"
             >
-              What We Do
+              What We Build
             </motion.span>
-            <h2 className="section-title">Our Core Services</h2>
+            <h2 className="section-title">AI that does the work</h2>
             <p className="section-subtitle mx-auto">
               AI applications and the software around them, built to cut your costs
               and save your team time.

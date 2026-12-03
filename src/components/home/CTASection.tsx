@@ -37,11 +37,10 @@ const CTASection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7, type: "spring", stiffness: 150 }}
             >
-              Ready to <span className="gradient-text text-glow">Transform</span> Your Business?
+              Which task eats your <span className="gradient-text text-glow">week</span>?
             </motion.h2>
             <p className="section-subtitle mx-auto mb-10">
-              Let's discuss how our technology solutions can help you achieve your
-              goals. Schedule a free consultation with our experts today.
+              Tell us. We will say whether AI can do it and what it would take.
             </p>
 
             <motion.div
@@ -54,7 +53,7 @@ const CTASection = () => {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
                 <Button asChild className="btn-hero group">
                   <Link to="/contact">
-                    Schedule a Call
+                    Talk to us
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
