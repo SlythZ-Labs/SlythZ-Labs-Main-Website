@@ -21,7 +21,7 @@ const ProcessSection = () => {
   const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section ref={containerRef} className="py-24 relative overflow-hidden">
+    <section ref={containerRef} id="how-it-works" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
 
       <div className="container mx-auto px-6 relative z-10">
